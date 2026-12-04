@@ -3,6 +3,7 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -116,5 +117,42 @@ def main():
     print(f"{len(expected)} original images in demo/photos")
 
 
+def make_rescans():
+    """Pre-label three distinct handovers, each with an explicitly paired second photo."""
+    dest = ROOT / "rescans"
+    photos = dest / "photos"
+    photos.mkdir(parents=True, exist_ok=True)
+    orders, expected = {}, {}
+    cases = [
+        ("07.png", "07-retake.jpg", "PO-4107", "DN-7307", 36, 15, "pass", []),
+        ("short-original.png", "short-retake.jpg", "PO-4208", "DN-7408", 36, 14, "review", ["short"]),
+        ("changed-original.png", "changed-retake.jpg", "PO-4209", "DN-7409", 30, 15, "review",
+         ["conflict", "rescan_mismatch", "short"]),
+    ]
+    for source, new, po, dn, pen_count, folder_count, decision, problems in cases:
+        orders[po] = [{"sku": s, "name": n, "unit": u, "qty": q} for s, n, u, q in (PEN, FOLDER)]
+        if source == "07.png":
+            shutil.copyfile(ROOT / "photos" / source, photos / source)
+        else:
+            draw_note(po, dn, [PEN, (*FOLDER[:3], folder_count)], mask=1).save(photos / source)
+        new_lines = [(*PEN[:3], pen_count), (*FOLDER[:3], folder_count)]
+        clear = draw_note(po, dn, new_lines)
+        ImageOps.grayscale(clear).save(photos / new, quality=91)
+        changed = "rescan_mismatch" in problems
+        expected[source] = {
+            "dn": dn, "po": po, "state": "review" if changed else "superseded",
+            "issues": sorted(["unreadable", "conflict", "rescan_mismatch"] if changed else ["unreadable"]),
+            "visible_lines": [{"sku": PEN[0], "unit": PEN[2], "qty": 36},
+                              {"sku": FOLDER[0], "unit": FOLDER[2], "qty": None}],
+        }
+        expected[new] = {
+            "dn": dn, "po": po, "state": decision, "issues": sorted(problems),
+            "visible_lines": [{"sku": s, "unit": u, "qty": q} for s, _, u, q in new_lines],
+        }
+    for name, data in (("orders.json", orders), ("expected.json", expected)):
+        (dest / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 if __name__ == "__main__":
     main()
+    make_rescans()

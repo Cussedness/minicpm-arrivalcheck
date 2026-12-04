@@ -9,7 +9,8 @@ header{border-top:5px solid var(--teal);border-bottom:1px solid var(--line);back
 .head{padding:21px 32px 17px;display:flex;align-items:center;gap:24px;justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.6vw,38px);letter-spacing:.015em;line-height:1.24}.head p,small,.sub{color:var(--muted)}.head p{margin-top:5px}
 #dl{background:var(--teal);color:white;border:0;border-radius:5px;padding:10px 16px;white-space:nowrap}.metrics{display:flex;padding:16px 32px;gap:clamp(18px,4.5vw,68px);flex-wrap:wrap}.metric{display:flex;align-items:baseline;gap:8px}.metric b{font:600 26px/1.2 var(--mono)}.metric span{font-size:14px;color:var(--muted)}main{padding:5px 32px 24px;display:grid;grid-template-columns:minmax(195px,255px) minmax(0,1fr);gap:18px}.panel{border:1px solid var(--line);background:white;border-radius:8px;overflow:hidden}.sidebar{align-self:start}.sidehead{padding:14px 14px 10px;display:flex;align-items:center;gap:8px;justify-content:space-between}.sidehead h2{font-size:18px}.sidehead select{font-size:13px;background:white;border:1px solid var(--line);border-radius:5px;padding:4px}
 #list{max-height:68vh;overflow-y:auto}.entry{width:100%;background:#fff;border:0;border-top:1px solid #edf0ef;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-left:3px solid transparent}.entry.active{background:#eef6f3;border-left-color:var(--teal)}.entry strong{display:block;font:600 15px var(--mono)}.entry small{font-size:12px}.state{font-weight:600;font-size:12px;border-radius:4px;padding:2px 7px;white-space:nowrap}
-.pass{color:#096044;background:var(--soft)}.review{color:#893711;background:var(--warn)}.duplicate{color:#46576a;background:#e7ecf3}
+.pass{color:#096044;background:var(--soft)}.review{color:#893711;background:var(--warn)}.duplicate,.superseded{color:#46576a;background:#e7ecf3}
+.related{padding:8px 10px;margin-bottom:8px;background:#eef3f7}.related button{border:0;background:transparent;padding:2px 0;color:#18587b;text-decoration:underline}
 .detailhead{padding:17px 20px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.detailhead h2{font:600 22px var(--mono);margin-bottom:3px}.content{padding:15px 20px 21px}h3{font-size:16px;margin:0 0 7px}
 .columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:19px}.paper-stage{border:1px solid var(--line);padding:8px;background:#e9efeb;border-radius:5px}.paper{position:relative;line-height:0}.paper img{width:100%;height:auto}#highlight{position:absolute;border:2px solid #ae4f15;background:#de8b3722;pointer-events:none}.imgcap{margin-top:5px;font-size:12px;color:var(--muted)}.actions{padding:9px 0 11px}.issue{margin-bottom:6px;padding:9px 11px;background:#faf0e7;color:var(--rust);border-left:3px solid #bb6c43}.issue b{display:block}.issue span{font-size:13px}.clear{padding:8px 10px;background:var(--soft);color:var(--teal)}
 table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500}td,th{padding:6px 4px;border-bottom:1px solid var(--line)}td.num{font:15px var(--mono)}td button{font:13px var(--mono);background:white;border:1px solid var(--line);border-radius:3px;padding:2px 4px}td small{display:block}
@@ -24,16 +25,27 @@ details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}summar
 <script>
 "use strict";
 const {docs,run}=JSON.parse(document.querySelector("#data").textContent);
-const names={pass:"可入草稿",review:"待复核",duplicate:"重复单"};
+const names={pass:"可入草稿",review:"待复核",duplicate:"重复单",superseded:"已补拍"};
 const steps={read_header:"识别单号",reread_header:"重读单号",read_line:"提取明细",verify_qty:"单独核验数量",retry_qty:"增强数字图像重读",request_clear_photo:"请求补拍数量",read_failed:"识别中断"};
 const get=id=>document.getElementById(id);
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function state(s){return node("span",names[s],"state "+s)}
 const counts=s=>docs.filter(d=>d.state===s).length;
-for(const [n,label] of [[docs.length,"张单据"],[counts("pass"),"可入草稿"],[counts("review"),"待复核"],[counts("duplicate"),"重复单"]]){
+const metrics=[[docs.length,"张单据"],[counts("pass"),"可入草稿"],[counts("review"),"待复核"],[counts("duplicate"),"重复单"]];
+if(counts("superseded")){
+ metrics.push([counts("superseded"),"已补拍"]);
+ get("filter").add(new Option("已补拍","superseded"));
+}
+for(const [n,label] of metrics){
  const m=node("div",undefined,"metric");m.append(node("b",n),node("span",label));get("metrics").append(m);
 }
-let selected=docs.find(d=>d.issues.some(i=>i.kind==="short"))||docs[0];
+let selected=docs.find(d=>d.replaced_by)||docs.find(d=>d.issues.some(i=>i.kind==="short"))||docs[0];
+function relatedPhoto(text,label,file){
+ const box=node("div",undefined,"related"),button=node("button",label+" "+file);
+ button.type="button";
+ button.onclick=()=>{get("filter").value="all";selected=docs.find(d=>d.file===file);showList()};
+ box.append(node("p",text),button);return box;
+}
 function showList(){const f=get("filter").value,filtered=docs.filter(d=>f==="all"||d.state===f);if(!filtered.includes(selected))selected=filtered[0];const list=get("list");list.replaceChildren();
  for(const d of filtered){const b=node("button",undefined,"entry"+(d===selected?" active":""));const label=node("span");label.append(node("strong",d.dn||d.file),node("small",d.file));b.append(label,state(d.state));b.setAttribute("aria-current",String(d===selected));b.onclick=()=>{selected=d;showList()};list.append(b)}showDetail()}
 function locate(box,d){const overlay=get("highlight");if(!overlay)return;if(!box){overlay.hidden=true;return}const [w,h]=d.image_size;overlay.hidden=false;overlay.style.left=box[0]/w*100+"%";overlay.style.top=box[1]/h*100+"%";overlay.style.width=(box[2]-box[0])/w*100+"%";overlay.style.height=(box[3]-box[1])/h*100+"%";}
@@ -44,7 +56,8 @@ function advice(i){switch(i.kind){
  case "missing":return "清单包含该编码，要求 "+i.expected+"。送货单未检出该行，请核对原件。";
  case "conflict":return "相同单号出现不同或不完整的明细。请确认有效版本。涉及 "+i.seen+"。";
  case "order_overlap":return "多张送货单引用同一采购单。请确认分批交付记录，核实总量。涉及 "+i.seen+"。";
- case "unreadable":return "请补拍原件中的该行，再与本批单据一起运行核对。";
+ case "unreadable":return "请补拍整张送货单，拍清该行数字。保留原图，并用 --rescan 原图文件名 补拍文件名 重新核对本批单据。";
+ case "rescan_mismatch":return "补拍未能只补齐原图的缺失数量。请核对单号和两张照片上原已清晰的明细。涉及 "+i.seen+"。";
  case "extra":return "该商品编码没有对应的采购行，请核对送货归属。";
  case "unknown_order":return "请核实采购单号并补充对应的采购清单。";
  default:return "请核对原图和采购清单，修正输入后重新运行。";}}
@@ -53,9 +66,11 @@ function showDetail(){const d=selected,root=get("detail");root.replaceChildren()
  const body=node("div",undefined,"content"),columns=node("div",undefined,"columns"),left=node("section"),right=node("section");left.append(node("h3","原单与识别位置"));
  const stage=node("div",undefined,"paper-stage"),paper=node("div",undefined,"paper");if(d.image){const img=node("img");img.alt="送货单 "+d.file;img.src=d.image;const mark=node("div");mark.id="highlight";mark.hidden=true;paper.append(img,mark)}else paper.append(node("p","原图无法解码"));stage.append(paper);left.append(stage,node("p","点击商品编码可定位原单对应行。","imgcap"));
  right.append(node("h3","处理结果"));const actions=node("div",undefined,"actions");
- if(d.state==="duplicate")actions.append(node("p","与 "+d.duplicate_of+" 的送货单一致，本张已排除。","clear"));
+ if(d.rescanned_from)actions.append(relatedPhoto("补拍已与原图的单号、商品、单位和原先清晰的数量核对。","查看原图",d.rescanned_from));
+ if(d.state==="superseded")actions.append(relatedPhoto("原图留存备查。补拍图已补齐缺失数量，收货决定见补拍图。","查看补拍图",d.replaced_by));
+ else if(d.state==="duplicate")actions.append(node("p","与 "+d.duplicate_of+" 的送货单一致，本张已排除。","clear"));
  else if(!d.issues.length)actions.append(node("p","已核对单号、编码、单位及数量，列入入库草稿。","clear"));
- for(const i of d.issues){const a=node("div",undefined,"issue");a.append(node("b",i.label+(i.sku?" · "+i.sku:"")+(i.row?" · 第 "+i.row+" 行":"")),node("span",advice(i)));actions.append(a)}
+ for(const i of d.issues){const a=node("div",undefined,"issue");a.append(node("b",(d.state==="superseded"?"原图记录 · ":"")+i.label+(i.sku?" · "+i.sku:"")+(i.row?" · 第 "+i.row+" 行":"")));if(d.state!=="superseded")a.append(node("span",advice(i)));actions.append(a)}
  right.append(actions);const tab=node("table"),th=node("tr");["商品编码","采购","实送","单位"].forEach(s=>th.append(node("th",s)));tab.append(th);
  for(const l of d.items){const row=node("tr"),code=node("td"),ref=d.reference[l.sku]||{},btn=node("button",l.sku||"未知");btn.type="button";btn.onclick=()=>locate(l.box,d);code.append(btn,node("small",ref.name||""));row.append(code,node("td",ref.qty??"—","num"),node("td",l.qty??"待确认","num"),node("td",l.unit||"待确认"));tab.append(row)}
  right.append(tab);columns.append(left,right);body.append(columns);

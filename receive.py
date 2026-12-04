@@ -18,6 +18,7 @@ ISSUES = {
     "unit": "计量单位不同", "unreadable": "字段无法复核", "repeat_sku": "同一单内商品编码重复",
     "unknown_order": "采购单号不在本批次", "conflict": "同一送货单号的版本冲突",
     "order_overlap": "同一采购单对应多张送货单",
+    "rescan_mismatch": "补拍无法与原图相互印证",
     "header": "单号读取不完整", "layout": "无法定位四列明细表", "service": "模型服务中断",
     "input": "输入或模型响应无法解析",
 }
@@ -97,28 +98,79 @@ def signature(doc):
     return doc["po"], tuple(sorted(facts))
 
 
-def decide(docs, orders):
-    versions = defaultdict(list)
+def validate_rescans(filenames, pairs):
+    known = set(filenames)
+    used = set()
+    for source, new in pairs:
+        if source not in known or new not in known:
+            raise ValueError(f"Both --rescan filenames must be present in --photos: {source}, {new}")
+        if source == new or source in used or new in used:
+            raise ValueError("Each photo can belong to only one --rescan pair, in either role.")
+        used.update((source, new))
+
+
+def confirms_missing_quantities(source, new):
+    if (source["read_error"] or not source["dn"] or not source["po"]
+            or (source["dn"], source["po"]) != (new["dn"], new["po"])
+            or source["sha256"] == new["sha256"] or signature(new) is None):
+        return False
+    before = {r["sku"]: (r["unit"], r["qty"]) for r in source["items"]}
+    after = {r["sku"]: (r["unit"], r["qty"]) for r in new["items"]}
+    if (len(before) != len(source["items"]) or len(after) != len(new["items"])
+            or before.keys() != after.keys()):
+        return False
+    # A new photograph may supply an unreadable number. Every fact already legible
+    # on the source must agree, without consulting the purchase order.
+    return any(qty is None for _, qty in before.values()) and all(
+        sku and unit and unit == after[sku][0] and (qty is None or qty == after[sku][1])
+        for sku, (unit, qty) in before.items()
+    )
+
+
+def decide(docs, orders, rescans=()):
     for doc in docs:
         doc["issues"] = reconcile(doc, orders)
         doc["state"] = "review" if doc["issues"] else "pass"
         doc["duplicate_of"] = None
+        doc.pop("replaced_by", None)
+        doc.pop("rescanned_from", None)
+    by_file = {doc["file"]: doc for doc in docs}
+    held = defaultdict(set)
+    validate_rescans(by_file, rescans)
+    for source_name, new_name in rescans:
+        source, new = by_file[source_name], by_file[new_name]
+        if confirms_missing_quantities(source, new):
+            source.update(state="superseded", replaced_by=new_name)
+            new["rescanned_from"] = source_name
+        else:
+            for doc in (source, new):
+                held[doc["dn"] or doc["file"]].update((source_name, new_name))
+    versions = defaultdict(list)
+    for doc in docs:
+        if doc["state"] == "superseded":
+            continue
+        peers = held.get(doc["dn"] or doc["file"])
+        if peers:
+            doc["issues"].append(issue("rescan_mismatch", seen=", ".join(sorted(peers))))
+            doc["state"] = "review"
         if doc["dn"]:
             versions[doc["dn"]].append(doc)
-    for group in versions.values():
+    for dn, group in versions.items():
         if len(group) < 2:
             continue
         signatures = {signature(d) for d in group}
-        if (len(signatures) == 1 and None not in signatures) or len({d["sha256"] for d in group}) == 1:
-            for duplicate in group[1:]:
-                duplicate.update(state="duplicate", duplicate_of=group[0]["file"], issues=[])
+        same_version = len(signatures) == 1 and (None not in signatures or len({d["sha256"] for d in group}) == 1)
+        if same_version:
+            if dn not in held:
+                for duplicate in group[1:]:
+                    duplicate.update(state="duplicate", duplicate_of=group[0]["file"], issues=[])
         else:
             for doc in group:
                 doc["issues"].append(issue("conflict", seen=", ".join(d["file"] for d in group)))
                 doc["state"] = "review"
     assigned = defaultdict(list)
     for doc in docs:
-        if doc["state"] != "duplicate" and doc["po"] in orders and doc["dn"]:
+        if doc["state"] not in ("duplicate", "superseded") and doc["po"] in orders and doc["dn"]:
             assigned[doc["po"]].append(doc)
     for group in assigned.values():
         numbers = sorted({doc["dn"] for doc in group})
@@ -135,6 +187,7 @@ def run(args):
     files = sorted(p for p in args.photos.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if not files:
         raise ValueError("No JPEG or PNG images in the supplied directory.")
+    validate_rescans((p.name for p in files), args.rescan)
     started = time.perf_counter()
     model = LocalOCR(args.port)
     docs = []
@@ -142,7 +195,7 @@ def run(args):
         doc = recognize(model, path)
         docs.append(doc)
         print(f"{i}/{len(files)}  {path.name}  {doc['dn'] or 'review'}", flush=True)
-    decide(docs, orders)
+    decide(docs, orders, args.rescan)
     run_info = {
         "model": "MiniCPM-OCR 1.0 · Q8_0", "backend": "llama.cpp / local loopback",
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -174,6 +227,8 @@ if __name__ == "__main__":
     cli.add_argument("--photos", type=Path, required=True, help="directory of note photos")
     cli.add_argument("--out", type=Path, required=True, help="new results directory")
     cli.add_argument("--port", type=int, default=18499)
+    cli.add_argument("--rescan", nargs=2, action="append", default=[], metavar=("ORIGINAL", "NEW"),
+                     help="link an original photo to a complete new photo of the same delivery note; repeat per pair")
     args = cli.parse_args()
     try:
         run(args)

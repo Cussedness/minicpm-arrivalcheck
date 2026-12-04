@@ -1,0 +1,124 @@
+{
+  "07.png": {
+    "dn": "DN-7307",
+    "po": "PO-4107",
+    "state": "superseded",
+    "issues": [
+      "unreadable"
+    ],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": null
+      }
+    ]
+  },
+  "07-retake.jpg": {
+    "dn": "DN-7307",
+    "po": "PO-4107",
+    "state": "pass",
+    "issues": [],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  },
+  "short-original.png": {
+    "dn": "DN-7408",
+    "po": "PO-4208",
+    "state": "superseded",
+    "issues": [
+      "unreadable"
+    ],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": null
+      }
+    ]
+  },
+  "short-retake.jpg": {
+    "dn": "DN-7408",
+    "po": "PO-4208",
+    "state": "review",
+    "issues": [
+      "short"
+    ],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 14
+      }
+    ]
+  },
+  "changed-original.png": {
+    "dn": "DN-7409",
+    "po": "PO-4209",
+    "state": "review",
+    "issues": [
+      "conflict",
+      "rescan_mismatch",
+      "unreadable"
+    ],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": null
+      }
+    ]
+  },
+  "changed-retake.jpg": {
+    "dn": "DN-7409",
+    "po": "PO-4209",
+    "state": "review",
+    "issues": [
+      "conflict",
+      "rescan_mismatch",
+      "short"
+    ],
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 30
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  }
+}
