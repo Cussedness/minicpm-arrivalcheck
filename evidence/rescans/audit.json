@@ -1,0 +1,697 @@
+{
+  "run": {
+    "model": "MiniCPM-OCR 1.0 · Q8_0",
+    "backend": "llama.cpp / local loopback",
+    "at": "2026-12-04T09:25:16+00:00",
+    "seconds": 12.455,
+    "files": 6,
+    "orders_sha256": "7e1bfd3e197148ba5ab7e9b478dfa09610d870da6e0a24cb74e63aea133a7142",
+    "model_calls": 27
+  },
+  "documents": [
+    {
+      "file": "07-retake.jpg",
+      "sha256": "2d0403be3b4916eb46844bb985d153cab6c7fbe11820bfd3ae1e9fe697d331df",
+      "dn": "DN-7307",
+      "po": "PO-4107",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 36,
+          "first_qty": 36,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": 15,
+          "first_qty": 15,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7307\",\n    \"采购单号\": \"PO-4107\"\n}",
+          "seconds": 0.663,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"36\"\n}",
+          "seconds": 0.609,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "36",
+          "seconds": 0.445,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"15\"\n}",
+          "seconds": 0.62,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 2,
+          "prompt": "Text Recognition:",
+          "raw": "15",
+          "seconds": 0.427,
+          "view": [
+            217,
+            83
+          ],
+          "stop": "stop"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [],
+      "state": "pass",
+      "duplicate_of": null,
+      "rescanned_from": "07.png"
+    },
+    {
+      "file": "07.png",
+      "sha256": "6662dcaa84e563cef210d429667d268096b738d02f3754f0995e5dd47b3e76cf",
+      "dn": "DN-7307",
+      "po": "PO-4107",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 36,
+          "first_qty": 36,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": null,
+          "first_qty": null,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7307\",\n    \"采购单号\": \"PO-4107\"\n}",
+          "seconds": 0.646,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"36\"\n}",
+          "seconds": 0.656,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "36",
+          "seconds": 0.453,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"###\"\n}",
+          "seconds": 0.663,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "request_clear_photo",
+          "row": 2,
+          "reason": "quantity cell has insufficient contrast or ink"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [
+        {
+          "kind": "unreadable",
+          "label": "字段无法复核",
+          "sku": "F-312",
+          "row": 2,
+          "expected": 15,
+          "seen": null
+        }
+      ],
+      "state": "superseded",
+      "duplicate_of": null,
+      "replaced_by": "07-retake.jpg"
+    },
+    {
+      "file": "changed-original.png",
+      "sha256": "934a8171f0e8cb8c40f94a21409e1922411a745b050253826380257af34244ff",
+      "dn": "DN-7409",
+      "po": "PO-4209",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 36,
+          "first_qty": 36,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": null,
+          "first_qty": null,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7409\",\n    \"采购单号\": \"PO-4209\"\n}",
+          "seconds": 0.659,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"36\"\n}",
+          "seconds": 0.369,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "36",
+          "seconds": 0.081,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"###\"\n}",
+          "seconds": 0.345,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "request_clear_photo",
+          "row": 2,
+          "reason": "quantity cell has insufficient contrast or ink"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [
+        {
+          "kind": "unreadable",
+          "label": "字段无法复核",
+          "sku": "F-312",
+          "row": 2,
+          "expected": 15,
+          "seen": null
+        },
+        {
+          "kind": "rescan_mismatch",
+          "label": "补拍无法与原图相互印证",
+          "sku": "",
+          "row": null,
+          "expected": null,
+          "seen": "changed-original.png, changed-retake.jpg"
+        },
+        {
+          "kind": "conflict",
+          "label": "同一送货单号的版本冲突",
+          "sku": "",
+          "row": null,
+          "expected": null,
+          "seen": "changed-original.png, changed-retake.jpg"
+        }
+      ],
+      "state": "review",
+      "duplicate_of": null
+    },
+    {
+      "file": "changed-retake.jpg",
+      "sha256": "28b1f8da846f293c3ee3b7adf0fba6469f6c5b4046e320e170c1c6f6ed9aeae9",
+      "dn": "DN-7409",
+      "po": "PO-4209",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 30,
+          "first_qty": 30,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": 15,
+          "first_qty": 15,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7409\",\n    \"采购单号\": \"PO-4209\"\n}",
+          "seconds": 0.643,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"30\"\n}",
+          "seconds": 0.646,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "30",
+          "seconds": 0.424,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"15\"\n}",
+          "seconds": 0.352,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 2,
+          "prompt": "Text Recognition:",
+          "raw": "15",
+          "seconds": 0.099,
+          "view": [
+            217,
+            83
+          ],
+          "stop": "stop"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [
+        {
+          "kind": "short",
+          "label": "少货",
+          "sku": "B-207",
+          "row": 1,
+          "expected": 36,
+          "seen": 30
+        },
+        {
+          "kind": "rescan_mismatch",
+          "label": "补拍无法与原图相互印证",
+          "sku": "",
+          "row": null,
+          "expected": null,
+          "seen": "changed-original.png, changed-retake.jpg"
+        },
+        {
+          "kind": "conflict",
+          "label": "同一送货单号的版本冲突",
+          "sku": "",
+          "row": null,
+          "expected": null,
+          "seen": "changed-original.png, changed-retake.jpg"
+        }
+      ],
+      "state": "review",
+      "duplicate_of": null
+    },
+    {
+      "file": "short-original.png",
+      "sha256": "5c029e0566bd55f0a6e5b54563d84c6e1a5399df0ad7b20d0fcf41a5349f8ed0",
+      "dn": "DN-7408",
+      "po": "PO-4208",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 36,
+          "first_qty": 36,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": null,
+          "first_qty": null,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7408\",\n    \"采购单号\": \"PO-4208\"\n}",
+          "seconds": 0.632,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"36\"\n}",
+          "seconds": 0.327,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "36",
+          "seconds": 0.073,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"###\"\n}",
+          "seconds": 0.313,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "request_clear_photo",
+          "row": 2,
+          "reason": "quantity cell has insufficient contrast or ink"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [
+        {
+          "kind": "unreadable",
+          "label": "字段无法复核",
+          "sku": "F-312",
+          "row": 2,
+          "expected": 15,
+          "seen": null
+        }
+      ],
+      "state": "superseded",
+      "duplicate_of": null,
+      "replaced_by": "short-retake.jpg"
+    },
+    {
+      "file": "short-retake.jpg",
+      "sha256": "8b3d0de98866010221bf8ba6fb5be1181a3c27126335e4d973dd1f90e01fb02f",
+      "dn": "DN-7408",
+      "po": "PO-4208",
+      "items": [
+        {
+          "row": 1,
+          "sku": "B-207",
+          "unit": "支",
+          "qty": 36,
+          "first_qty": 36,
+          "box": [
+            48,
+            263,
+            908,
+            333
+          ]
+        },
+        {
+          "row": 2,
+          "sku": "F-312",
+          "unit": "个",
+          "qty": 14,
+          "first_qty": 14,
+          "box": [
+            48,
+            333,
+            908,
+            402
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": "read_header",
+          "row": null,
+          "prompt": "Extract the \"送货单号\", \"采购单号\". Format the output as a JSON object with keys: \"送货单号\", \"采购单号\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"送货单号\": \"DN-7408\",\n    \"采购单号\": \"PO-4208\"\n}",
+          "seconds": 0.66,
+          "view": [
+            960,
+            195
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 1,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"B-207\",\n    \"单位\": \"支\",\n    \"实送数量\": \"36\"\n}",
+          "seconds": 0.34,
+          "view": [
+            861,
+            140
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 1,
+          "prompt": "Text Recognition:",
+          "raw": "36",
+          "seconds": 0.08,
+          "view": [
+            217,
+            84
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "read_line",
+          "row": 2,
+          "prompt": "Extract the \"商品编码\", \"单位\", \"实送数量\". Format the output as a JSON object with keys: \"商品编码\", \"单位\", \"实送数量\". If an item is not in the image, use \"###\".",
+          "raw": "{\n    \"商品编码\": \"F-312\",\n    \"单位\": \"个\",\n    \"实送数量\": \"14\"\n}",
+          "seconds": 0.655,
+          "view": [
+            861,
+            139
+          ],
+          "stop": "stop"
+        },
+        {
+          "step": "verify_qty",
+          "row": 2,
+          "prompt": "Text Recognition:",
+          "raw": "14",
+          "seconds": 0.438,
+          "view": [
+            217,
+            83
+          ],
+          "stop": "stop"
+        }
+      ],
+      "read_error": null,
+      "orientation": [
+        0,
+        0
+      ],
+      "issues": [
+        {
+          "kind": "short",
+          "label": "少货",
+          "sku": "F-312",
+          "row": 2,
+          "expected": 15,
+          "seen": 14
+        }
+      ],
+      "state": "review",
+      "duplicate_of": null,
+      "rescanned_from": "short-original.png"
+    }
+  ]
+}

@@ -21,7 +21,19 @@
 
 演示采购单 PO-4102 订了 24 卷纸胶带。送货单 DN-7302 写的是 19 卷。助手先识别明细，再把数量格单独交给模型核读。两个读数一致后，报告指出商品 T-044 少了 5 卷，并保留原单位置供收货人查看。
 
-如果同一送货单被拍了两次，助手把可核实的相同版本指向首张。两个版本数量不同时，两张一起转入复核。照片遮挡数量时，下一步是补拍该行。入库草稿只包含整张核对通过的明细，后续由收货人办理实际入库。
+如果同一送货单被拍了两次，助手把可核实的相同版本指向首张。两个版本数量不同时，两张一起转入复核。照片遮挡数量时，收货人保留原图，补拍整张单据并标明两张照片的对应关系。入库草稿只包含整张核对通过的明细，后续由收货人办理实际入库。
+
+## 看一次补拍
+
+第 7 张原图上能读出 36 支签字笔，档案夹的数量格被遮挡。收货人补拍整页后，模型重新读出送货单号、采购单号、两行商品编码、单位及数量。程序核对原先清晰的字段，保留两张照片和各自的模型输出。点击报告里的「查看补拍图」或「查看原图」，可以在两次读取之间来回核对。
+
+| 补拍得到的证据 | 本机处理结果 |
+|---|---|
+| DN-7307 的档案夹读出 15 个，与采购清单相符 | 归档遮挡原图，以补拍图为证据将两行物料写入草稿 |
+| DN-7408 的档案夹读出 14 个，采购数量是 15 个 | 归档原图，补拍图转入少货复核，草稿无此单 |
+| DN-7409 的签字笔从原图可读的 36 支变成 30 支 | 两张均保留在复核队列，草稿无此单 |
+
+这三组虚构单据共有 6 张照片，MiniCPM 在本机读取 27 次，用时 12.5 秒。6 张的决定、异常类型、两种单号和可见行都与预标注一致。生成的草稿只有 DN-7307 的两行。[补拍交互报告](https://cussedness.github.io/minicpm-arrivalcheck/rescans/) · [逐张评分](evidence/rescans/evaluation.json) · [完整模型回复](evidence/rescans/audit.json) · [两行入库草稿](evidence/rescans/receiving.csv)
 
 ## 本地运行
 
@@ -51,6 +63,15 @@ python -m pip install -r requirements.txt
 
 ```powershell
 python receive.py --orders my-orders.json --photos my-photos --out runs/my-receipt
+```
+
+补拍时把原图、整页补拍图和同批其他单据一起放进照片目录。每组对应关系用一次 `--rescan 原图文件名 补拍文件名` 指定。在模型服务启动后，可以直接复现项目的三组虚构样例。
+
+```powershell
+python receive.py --orders demo/rescans/orders.json --photos demo/rescans/photos `
+    --out runs/rescan-example --rescan 07.png 07-retake.jpg `
+    --rescan short-original.png short-retake.jpg --rescan changed-original.png changed-retake.jpg
+python evaluate.py runs/rescan-example --fixtures demo/rescans
 ```
 
 ## MiniCPM 如何影响下一步

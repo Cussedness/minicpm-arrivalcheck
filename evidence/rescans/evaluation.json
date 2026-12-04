@@ -1,0 +1,110 @@
+{
+  "documents": 6,
+  "correct_decisions": 6,
+  "correct_issue_sets": 6,
+  "correct_header_pairs": 6,
+  "correct_all_visible_lines": 6,
+  "false_passes": 0,
+  "baseline_correct_decisions": 4,
+  "baseline_false_passes": 0,
+  "draft_rows": 2,
+  "draft_matches_reference": true,
+  "model_calls": 27,
+  "seconds": 12.455,
+  "cases": [
+    {
+      "file": "07.png",
+      "expected": "superseded",
+      "actual": "superseded",
+      "expected_issues": [
+        "unreadable"
+      ],
+      "actual_issues": [
+        "unreadable"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "07-retake.jpg",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "short-original.png",
+      "expected": "superseded",
+      "actual": "superseded",
+      "expected_issues": [
+        "unreadable"
+      ],
+      "actual_issues": [
+        "unreadable"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "short-retake.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "short"
+      ],
+      "actual_issues": [
+        "short"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "changed-original.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "conflict",
+        "rescan_mismatch",
+        "unreadable"
+      ],
+      "actual_issues": [
+        "conflict",
+        "rescan_mismatch",
+        "unreadable"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "changed-retake.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "conflict",
+        "rescan_mismatch",
+        "short"
+      ],
+      "actual_issues": [
+        "conflict",
+        "rescan_mismatch",
+        "short"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    }
+  ]
+}
