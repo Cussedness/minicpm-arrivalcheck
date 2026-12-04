@@ -1,0 +1,348 @@
+{
+  "01.png": {
+    "state": "pass",
+    "issues": [],
+    "dn": "DN-7301",
+    "po": "PO-4101",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 24
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "02.png": {
+    "state": "review",
+    "issues": [
+      "short"
+    ],
+    "dn": "DN-7302",
+    "po": "PO-4102",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 19
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "03.png": {
+    "state": "review",
+    "issues": [
+      "over"
+    ],
+    "dn": "DN-7303",
+    "po": "PO-4103",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 18
+      }
+    ]
+  },
+  "04.png": {
+    "state": "review",
+    "issues": [
+      "missing"
+    ],
+    "dn": "DN-7304",
+    "po": "PO-4104",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 24
+      }
+    ]
+  },
+  "05.png": {
+    "state": "review",
+    "issues": [
+      "extra"
+    ],
+    "dn": "DN-7305",
+    "po": "PO-4105",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "06.png": {
+    "state": "review",
+    "issues": [
+      "unit"
+    ],
+    "dn": "DN-7306",
+    "po": "PO-4106",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "箱",
+        "qty": 24
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "07.png": {
+    "state": "review",
+    "issues": [
+      "unreadable"
+    ],
+    "dn": "DN-7307",
+    "po": "PO-4107",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": null
+      }
+    ]
+  },
+  "08.jpg": {
+    "state": "duplicate",
+    "issues": [],
+    "dn": "DN-7301",
+    "po": "PO-4101",
+    "visible_lines": [
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 24
+      },
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      }
+    ]
+  },
+  "09.png": {
+    "state": "review",
+    "issues": [
+      "conflict"
+    ],
+    "dn": "DN-7309",
+    "po": "PO-4109",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  },
+  "10.png": {
+    "state": "review",
+    "issues": [
+      "conflict",
+      "short"
+    ],
+    "dn": "DN-7309",
+    "po": "PO-4109",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 14
+      }
+    ]
+  },
+  "11.png": {
+    "state": "review",
+    "issues": [
+      "unknown_order"
+    ],
+    "dn": "DN-7311",
+    "po": "PO-7199",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 24
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "12.png": {
+    "state": "pass",
+    "issues": [],
+    "dn": "DN-7312",
+    "po": "PO-4112",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  },
+  "13.jpg": {
+    "state": "pass",
+    "issues": [],
+    "dn": "DN-7313",
+    "po": "PO-4113",
+    "visible_lines": [
+      {
+        "sku": "P-120",
+        "unit": "包",
+        "qty": 12
+      },
+      {
+        "sku": "T-044",
+        "unit": "卷",
+        "qty": 24
+      },
+      {
+        "sku": "L-303",
+        "unit": "盒",
+        "qty": 6
+      }
+    ]
+  },
+  "14.jpg": {
+    "state": "pass",
+    "issues": [],
+    "dn": "DN-7314",
+    "po": "PO-4114",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  },
+  "15.png": {
+    "state": "review",
+    "issues": [
+      "order_overlap"
+    ],
+    "dn": "DN-7315",
+    "po": "PO-4115",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  },
+  "16.png": {
+    "state": "review",
+    "issues": [
+      "order_overlap"
+    ],
+    "dn": "DN-7316",
+    "po": "PO-4115",
+    "visible_lines": [
+      {
+        "sku": "B-207",
+        "unit": "支",
+        "qty": 36
+      },
+      {
+        "sku": "F-312",
+        "unit": "个",
+        "qty": 15
+      }
+    ]
+  }
+}
