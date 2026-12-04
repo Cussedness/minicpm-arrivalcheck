@@ -1,0 +1,238 @@
+{
+  "documents": 16,
+  "correct_decisions": 16,
+  "correct_issue_sets": 16,
+  "correct_header_pairs": 16,
+  "correct_all_visible_lines": 16,
+  "false_passes": 0,
+  "baseline_correct_decisions": 10,
+  "baseline_false_passes": 6,
+  "draft_rows": 10,
+  "draft_matches_reference": true,
+  "model_calls": 93,
+  "seconds": 53.062,
+  "cases": [
+    {
+      "file": "01.png",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "02.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "short"
+      ],
+      "actual_issues": [
+        "short"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "03.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "over"
+      ],
+      "actual_issues": [
+        "over"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "04.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "missing"
+      ],
+      "actual_issues": [
+        "missing"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "05.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "extra"
+      ],
+      "actual_issues": [
+        "extra"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "06.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unit"
+      ],
+      "actual_issues": [
+        "unit"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "07.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unreadable"
+      ],
+      "actual_issues": [
+        "unreadable"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "08.jpg",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "09.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "conflict"
+      ],
+      "actual_issues": [
+        "conflict"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "10.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "conflict",
+        "short"
+      ],
+      "actual_issues": [
+        "conflict",
+        "short"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "11.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unknown_order"
+      ],
+      "actual_issues": [
+        "unknown_order"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "12.png",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "13.jpg",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "14.jpg",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "15.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "order_overlap"
+      ],
+      "actual_issues": [
+        "order_overlap"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    },
+    {
+      "file": "16.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "order_overlap"
+      ],
+      "actual_issues": [
+        "order_overlap"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true
+    }
+  ]
+}

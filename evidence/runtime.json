@@ -1,0 +1,20 @@
+{
+  "os": "Windows 11 x64",
+  "cpu": "Intel Core Ultra 7 155H",
+  "gpu": "NVIDIA RTX 1000 Ada Generation Laptop GPU",
+  "vram_mib": 6141,
+  "backend": "Vulkan1",
+  "llama_cpp": "b11901 (5320c87ff)",
+  "python": "3.11.13",
+  "pillow": "11.3.0",
+  "model": "openbmb/MiniCPM-OCR-1.0-gguf",
+  "model_sha256": "791486a476bdacb48acb3f31aa3a18dbb5be87e723a4074bcd13a37d61c852e2",
+  "projector_sha256": "ceed82261b3b1380c3165f8b37c10117a50093be1362cbfeeb692fa036444682",
+  "endpoint": "127.0.0.1:18499",
+  "context": 8192,
+  "parallel_slots": 1,
+  "gpu_layers_requested": 99,
+  "seed": 17,
+  "temperature": 0,
+  "fixture_commit": "a00253c96e2b2bdce8e1f541bb2d99c14ceb685c"
+}
