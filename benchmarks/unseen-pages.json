@@ -1,0 +1,63 @@
+{
+  "frozen_reader_commit": "bec53d742fd190bdcbe1440c62f8e44388965dea",
+  "reader_files_sha256_lf": {
+    "read_note.py": "8d62b5bde8e0dd792a8884fd39b2f307009ac23d5d595678b7c8f9be13c6dac1",
+    "table_grid.py": "7e807b5648b19265c59369ccc216144610c9348cb9e92e5845921520efdf72b6",
+    "receive.py": "b95ba6b3c818137dbe6e1db920ef47cef937a5c1606beaac37b2a5ac08117e93",
+    "report.py": "f7aee1f6a8dab4804f4084ad3a5dbcc5b20bb5ab0ab911d1da050506ceb7105b",
+    "report_template.html": "e875c70de5ef6b150ea063d79aa58a30b4fa7df7ba750ee3f45cc3535321f11d"
+  },
+  "render_scale": 2,
+  "sources": {
+    "jquick": {
+      "file": "jquick-order.pdf",
+      "url": "https://www.jquick.org/jquick-pdf/files/180_purchase_order_receipt.pdf",
+      "sha256": "617eb25cac4d80503f0e4ef517337c6f4baee1c386adfcf2d075e927cd635fed"
+    },
+    "rjmart": {
+      "file": "purchase-training.pdf",
+      "url": "https://images.rjmart.cn/file/cms8s3d5/cacdel/12f3f4c1-c829-46e3-99f7-1042bacc352e.pdf",
+      "sha256": "3946f70373e24ada93c2ee75099416c0e3a9c40ea968052ee0441899dbced6af"
+    },
+    "udp": {
+      "file": "udp-supplier.pdf",
+      "url": "https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220805/89b54cdd-c81c-4081-8e9e-41cf650bafc3/2208050313404864.pdf",
+      "sha256": "a36312d2f4c2357154079fc669ed1d9f1f574e35030ce1a469579cca8c504dc2"
+    }
+  },
+  "cases": [
+    {
+      "source": "jquick", "page": 1, "image_size": [1191, 1684],
+      "description": "八行订单数量和实收数量恰好相同，逐行单位栏缺失。评分要求方框覆盖实收数量并避开订单数量。第二页只有签署区。",
+      "expected_state": "review",
+      "quantity_caption": "实收数量",
+      "rows": [
+        {"sku":"MAT-001188","qty":12,"unit":null,"target":[745,760],"distractor":[595,760]},
+        {"sku":"MAT-001192","qty":12,"unit":null,"target":[745,816],"distractor":[595,816]},
+        {"sku":"MAT-001203","qty":6,"unit":null,"target":[745,872],"distractor":[595,872]},
+        {"sku":"MAT-001210","qty":24,"unit":null,"target":[745,928],"distractor":[595,928]},
+        {"sku":"MAT-001216","qty":16,"unit":null,"target":[745,984],"distractor":[595,984]},
+        {"sku":"MAT-001221","qty":8,"unit":null,"target":[745,1040],"distractor":[595,1040]},
+        {"sku":"MAT-001230","qty":1,"unit":null,"target":[745,1096],"distractor":[595,1096]},
+        {"sku":"MAT-001240","qty":2,"unit":null,"target":[745,1152],"distractor":[595,1152]}
+      ]
+    },
+    {
+      "source": "rjmart", "page": 15, "image_size": [1920, 1080],
+      "description": "培训课件左侧的签收照片印有两行货号，数量均为 1，单位为瓶。货号格内换行在评分时忽略，单位价格作为位置反例。",
+      "expected_state": "review",
+      "quantity_caption": "数量",
+      "rows": [
+        {"sku":"H2020-1052G","qty":1,"unit":"瓶","target":[646,488],"distractor":[723,488]},
+        {"sku":"H2020-1080G","qty":1,"unit":"瓶","target":[646,533],"distractor":[723,533]}
+      ]
+    },
+    {
+      "source": "udp", "page": 6, "image_size": [1190, 1684],
+      "description": "一页两张不同的送货单，一共五行。送货数量、装箱数和合计已填，五行实收数量留空。分别检查是否保留空白，以及能否明确报告多单或多数量列。",
+      "expected_state": "review",
+      "rows": [],
+      "inspect_blank_receipts": true
+    }
+  ]
+}
