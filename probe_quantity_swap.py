@@ -37,7 +37,8 @@ def swap_digits(source, rows, which, permutation):
             raise ValueError("The swap must change the glyph and preserve its surrounding paper.")
         image.paste(tile, box[:2])
         mark.rectangle((box[0], box[1], box[2]-1, box[3]-1), fill=255)
-    altered = ImageChops.difference(source, image).convert("L")
+    red, green, blue = ImageChops.difference(source, image).split()
+    altered = ImageChops.lighter(ImageChops.lighter(red, green), blue)
     if ImageChops.multiply(altered, ImageChops.invert(allowed)).getbbox():
         raise ValueError("Pixels outside the eight designated numbers changed.")
     return image, sum(altered.histogram()[1:])

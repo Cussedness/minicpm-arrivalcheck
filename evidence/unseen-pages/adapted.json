@@ -1,0 +1,291 @@
+{
+  "reference_reader": "bec53d742fd190bdcbe1440c62f8e44388965dea",
+  "reader_matches_frozen_version": false,
+  "reader_files_sha256_lf": {
+    "read_note.py": "ed6079ab9642e81ab23ccec258d4b2f3bdcc9fc1babfca1c7e859b0104004827",
+    "table_grid.py": "43688f28fd660d63dae86599eeb7c8a6c950ef1ee9136509054244c162b075e8",
+    "receive.py": "b95ba6b3c818137dbe6e1db920ef47cef937a5c1606beaac37b2a5ac08117e93",
+    "report.py": "f7aee1f6a8dab4804f4084ad3a5dbcc5b20bb5ab0ab911d1da050506ceb7105b",
+    "report_template.html": "e875c70de5ef6b150ea063d79aa58a30b4fa7df7ba750ee3f45cc3535321f11d"
+  },
+  "model": "MiniCPM-OCR 1.0 · Q8_0",
+  "at": "2026-12-05T02:08:14+00:00",
+  "model_calls": 123,
+  "batch_seconds": 52.626,
+  "render": {
+    "scale": 2,
+    "crop": null,
+    "pypdfium2": "4.30.0",
+    "pdfium": "6462"
+  },
+  "draft_rows": 0,
+  "expected_positive_rows": 10,
+  "matched_positive_rows": 10,
+  "cases": [
+    {
+      "source": "jquick",
+      "page": 1,
+      "photo_sha256": "51b2ee8532f16408dcbbe8a3a01bc3e115c4e0248ad52317ab3923439eb4b1f8",
+      "image_size": [
+        1191,
+        1684
+      ],
+      "orientation": [
+        0,
+        0
+      ],
+      "state": "review",
+      "issues": [
+        "embedded"
+      ],
+      "model_calls": 31,
+      "expected_rows": 8,
+      "observed_rows": 8,
+      "matched_rows": 8,
+      "rows": [
+        {
+          "reference_sku": "MAT-001188",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            741,
+            820,
+            799
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001192",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            799,
+            820,
+            855
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001203",
+          "observed_unit_matches": true,
+          "observed_qty": 6,
+          "quantity_box": [
+            669,
+            855,
+            820,
+            912
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001210",
+          "observed_unit_matches": true,
+          "observed_qty": 24,
+          "quantity_box": [
+            669,
+            912,
+            820,
+            968
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001216",
+          "observed_unit_matches": true,
+          "observed_qty": 16,
+          "quantity_box": [
+            669,
+            968,
+            820,
+            1024
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001221",
+          "observed_unit_matches": true,
+          "observed_qty": 8,
+          "quantity_box": [
+            669,
+            1024,
+            820,
+            1080
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001230",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            669,
+            1080,
+            820,
+            1136
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001240",
+          "observed_unit_matches": true,
+          "observed_qty": 2,
+          "quantity_box": [
+            669,
+            1136,
+            820,
+            1192
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        }
+      ],
+      "routing_matches": true
+    },
+    {
+      "source": "rjmart",
+      "page": 15,
+      "photo_sha256": "fccc1edc07b0f2ec44027348c34d2838c37715abb50b5a3f4d237e4bfd8ed6d0",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "orientation": [
+        0,
+        -0.75
+      ],
+      "state": "review",
+      "issues": [
+        "embedded"
+      ],
+      "model_calls": 12,
+      "expected_rows": 2,
+      "observed_rows": 2,
+      "matched_rows": 2,
+      "rows": [
+        {
+          "reference_sku": "H2020-1052G",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            637,
+            463,
+            709,
+            506
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "H2020-1080G",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            637,
+            506,
+            709,
+            547
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        }
+      ],
+      "routing_matches": true
+    },
+    {
+      "source": "udp",
+      "page": 6,
+      "photo_sha256": "e0ae99079b17cd8d2f8a3c818b94a1ea8819855ca51e5dc041b2fb9f5b605d6b",
+      "image_size": [
+        1190,
+        1684
+      ],
+      "orientation": [
+        0,
+        0
+      ],
+      "state": "review",
+      "issues": [
+        "multiple_tables"
+      ],
+      "model_calls": 80,
+      "expected_rows": 0,
+      "observed_rows": 0,
+      "matched_rows": 0,
+      "rows": [],
+      "routing_matches": true,
+      "numeric_receipts_emitted": 0,
+      "explicit_multiple_tables_or_quantity_columns": true
+    }
+  ],
+  "reader_commit": "a77a4103d9bfb46ef5b01d286f016dd104e3ebda",
+  "test_phase": "post-exposure retest on the same pages"
+}

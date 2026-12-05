@@ -1,0 +1,58 @@
+{
+  "reader_commit": "a77a4103d9bfb46ef5b01d286f016dd104e3ebda",
+  "suites": {
+    "original": {
+      "documents": 16,
+      "correct_decisions": 16,
+      "correct_issue_sets": 16,
+      "correct_header_pairs": 16,
+      "correct_all_visible_lines": 16,
+      "false_passes": 0,
+      "baseline_correct_decisions": 10,
+      "baseline_false_passes": 6,
+      "draft_rows": 10,
+      "draft_matches_reference": true,
+      "model_calls": 157,
+      "seconds": 71.59
+    },
+    "layouts": {
+      "documents": 14,
+      "correct_decisions": 14,
+      "correct_issue_sets": 14,
+      "correct_header_pairs": 14,
+      "correct_all_visible_lines": 14,
+      "false_passes": 0,
+      "baseline_correct_decisions": 13,
+      "baseline_false_passes": 1,
+      "draft_rows": 14,
+      "draft_matches_reference": true,
+      "model_calls": 126,
+      "seconds": 64.693,
+      "correct_column_maps": 14,
+      "documents_with_identifiable_columns": 10,
+      "all_lines_correct_on_identifiable_documents": 10
+    },
+    "rescans": {
+      "documents": 6,
+      "correct_decisions": 6,
+      "correct_issue_sets": 6,
+      "correct_header_pairs": 6,
+      "correct_all_visible_lines": 6,
+      "false_passes": 0,
+      "baseline_correct_decisions": 4,
+      "baseline_false_passes": 0,
+      "draft_rows": 2,
+      "draft_matches_reference": true,
+      "model_calls": 51,
+      "seconds": 16.016
+    }
+  },
+  "four_previous_public_pages": {
+    "compared_to": "evidence/public-pages/current.json",
+    "same_images_fields_boxes_and_routing": true,
+    "matched": 4,
+    "draft_rows": 0,
+    "model_calls": 53,
+    "seconds": 27.049
+  }
+}

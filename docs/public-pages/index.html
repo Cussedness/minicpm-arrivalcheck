@@ -30,13 +30,55 @@
 <main>
   <header>
     <nav aria-label="作品导航"><a href="../">到货对单助手</a></nav>
-    <h1>公开手册整页实测</h1>
-    <p>把三份公开手册中的四张完整页面送入本机。程序自行定位商品表格，用 MiniCPM 识别列名并核对数量。</p>
-    <p><strong>新版 4 / 4 页满足预先记录的全部检查。</strong> 旧版为 1 / 4，两版都将四页转入复核。检查涵盖列名、实收列的位置、可见字段、空白字段和处理决定。</p>
+    <h1>公开单据整页实测</h1>
+    <p>先用四张公开手册页开发，再冻结程序，另选三张公开页面做首次测试。每次都把完整页面交给本机 MiniCPM，让收货程序自己找到明细表和数量格。</p>
+    <p><strong>冻结版首次测试读对并定位 0 / 10 行。修正后，在同一批页面上读对并定位 10 / 10 行。</strong> 两版都将三页交给人工复核，生成 0 行入库草稿。</p>
   </header>
 
+  <section aria-labelledby="unseen">
+    <h2 id="unseen">三张新页面上的首次测试与修正</h2>
+    <p>首次推理前，已在公开仓库固定收货程序的指纹、原始 PDF 的校验值和评分规则。每行必须同时读对货号、单位或空白、实收数与列名。定位框必须覆盖实收格内的字迹，并避开同行订单数或单价。</p>
+    <article>
+      <h3>仓储验收样单 · 深色表头</h3>
+      <p>八行订单数与实收数恰好相同，行内没有单位栏。冻结版把第一行物料读成表头，漏掉八行。修正后找到深色底上的白字，从第 5 列读出 12、12、6、24、16、8、1、2，八行单位均留空。末尾金额合计单独识别。</p>
+      <a href="https://www.jquick.org/jquick-pdf/demo/180_purchase_order_receipt/">查看发布者的样单、PDF 与生成代码</a>
+    </article>
+    <article>
+      <h3>采购平台培训材料 · 嵌在幻灯片里的签收照片</h3>
+      <p>冻结版在倾斜照片上找不到表格。修正后定位出八个表头，正确拼接两行换行的货号，从第 6 列各读出 1 瓶。两处数量框都避开了右边的单价。</p>
+      <a href="https://images.rjmart.cn/file/cms8s3d5/cacdel/12f3f4c1-c829-46e3-99f7-1042bacc352e.pdf#page=15">打开培训材料第 15 页</a>
+    </article>
+    <article>
+      <h3>供应商平台手册 · 同页两张送货单</h3>
+      <p>两张单有发货数和箱数，五行实收栏全部空白。两版都提示同页有多张单据，生成的实收数字为零个。这一页单独核对空白处理。</p>
+      <a href="https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220805/89b54cdd-c81c-4081-8e9e-41cf650bafc3/2208050313404864.pdf#page=6">打开供应商手册第 6 页</a>
+    </article>
+    <p>冻结版在本机调用模型 91 次，用时 33.9 秒。修正后的同页复测调用 123 次，用时 52.6 秒。三张公开页面没有配套的独立采购清单，测试统一使用无关清单。对下一种陌生单据的表现、真实收货准确率及节省的工时仍待验证。</p>
+    <p class="links">
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/da66f40577d7676a785c0f084cc936870be75027/benchmarks/unseen-pages.json">首次推理前的评分规则</a>
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/59d72c5/evidence/unseen-pages/frozen.json">冻结版逐行结果</a>
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/unseen-pages/adapted.json">修正后逐行读数与定位框</a>
+    </p>
+    <p>这次修正后，也重新运行了原有的 36 张虚构样张。36 张处理决定均符合标注，三组草稿明细逐行一致，应复核或去重却进入草稿的单据为 0 张。下列四张公开开发样页的字段、定位框和处理决定均与上次相同。<a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/unseen-pages/regression.json">查看修正后的回归实测</a></p>
+  </section>
+
+  <section aria-labelledby="swap">
+    <h2 id="swap">只改订单数，实收结果会跟着变吗？</h2>
+    <p>用上述八行虚构验收样单做一次对照。保留原单，再做两张实验图，每次只对调一列的八个数字，其他格子逐像素相同。每列合计一直是 81；按行读错列就会得到不同答案。</p>
+    <table>
+      <thead><tr><th scope="col">本机输入</th><th scope="col">首行订单数</th><th scope="col">首行实收数</th><th scope="col">助手读出的首行实收</th><th scope="col">逐行读对并定位</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">原样单</th><td>12</td><td>12</td><td>12</td><td>8 / 8</td></tr>
+        <tr><th scope="row">只改订单列</th><td>16</td><td>12</td><td>12</td><td>8 / 8</td></tr>
+        <tr><th scope="row">只改实收列</th><td>12</td><td>16</td><td>16</td><td>8 / 8</td></tr>
+      </tbody>
+    </table>
+    <p>三个输入都走同一个收货入口，采购清单都与样单无关，草稿均为空。这是同一样单的对照实验。<a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/unseen-pages/quantity-swap.json">查看八行原始得分和坐标</a> · <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/928dbd9/probe_quantity_swap.py">查看推理前公开的对调规则</a></p>
+  </section>
+
   <section aria-labelledby="observations">
-    <h2 id="observations">逐页核对</h2>
+    <h2 id="observations">用于开发的四张公开手册页</h2>
+    <p>开发初期有 1 / 4 页满足预先记录的全部检查。程序能定位整页中的明细表、复读小字号后，四页都满足各自的检查。两版均将这四页转入复核。</p>
     <article>
       <h3>暨南大学采购指引 · 第 8 页</h3>
       <p>电子验收样表后面接着优惠、金额和备注行。程序定位商品表，读出货号 1027151、数量 1，单位保留空白。</p>
@@ -72,7 +114,7 @@
   </section>
 
   <section aria-labelledby="reproduce">
-    <h2 id="reproduce">复现实测</h2>
+    <h2 id="reproduce">复现四张开发样页</h2>
     <p>两版输入的四张 PNG 具有相同的 SHA-256。旧版在定位明细表前就停止了读取，整批用时 6.3 秒，模型调用为 0 次。新版整批用时 26.8 秒，进行了 53 次本地识别。计时从收货程序开始读取图片，到完成整批判断为止。另一次独立启动的同版实测用时 26.3 秒，逐页读数与坐标相同。</p>
     <p>开发中的首次整页试跑仍只有 1 页满足所有检查。暨南大学表格大空格角落里的数字 1 漏读，云仓储的小字号“商品编码”标题读成了“商品信息”。调整后，程序会单独放大稀疏数字，并用原像素和放大的字迹分别复读未识别的小号标题。<a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/public-pages/development.json">查看中间试跑记录</a></p>
     <p>开发过程中使用了这四页。样表没有配套的独立采购清单，测试使用一张无关的控制清单，两版都生成 0 行入库草稿。现场收货准确率及人工节省时间仍待测量。</p>

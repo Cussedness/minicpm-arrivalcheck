@@ -1,0 +1,585 @@
+{
+  "source_pdf_sha256": "617eb25cac4d80503f0e4ef517337c6f4baee1c386adfcf2d075e927cd635fed",
+  "reader_files_sha256_lf": {
+    "read_note.py": "ed6079ab9642e81ab23ccec258d4b2f3bdcc9fc1babfca1c7e859b0104004827",
+    "table_grid.py": "43688f28fd660d63dae86599eeb7c8a6c950ef1ee9136509054244c162b075e8",
+    "receive.py": "b95ba6b3c818137dbe6e1db920ef47cef937a5c1606beaac37b2a5ac08117e93",
+    "report.py": "f7aee1f6a8dab4804f4084ad3a5dbcc5b20bb5ab0ab911d1da050506ceb7105b",
+    "report_template.html": "e875c70de5ef6b150ea063d79aa58a30b4fa7df7ba750ee3f45cc3535321f11d"
+  },
+  "at": "2026-12-05T02:13:20+00:00",
+  "model": "MiniCPM-OCR 1.0 · Q8_0",
+  "model_calls": 93,
+  "batch_seconds": 38.34,
+  "draft_rows": 0,
+  "cases": {
+    "unchanged": {
+      "source": "jquick",
+      "page": 1,
+      "photo_sha256": "51b2ee8532f16408dcbbe8a3a01bc3e115c4e0248ad52317ab3923439eb4b1f8",
+      "image_size": [
+        1191,
+        1684
+      ],
+      "orientation": [
+        0,
+        0
+      ],
+      "state": "review",
+      "issues": [
+        "embedded"
+      ],
+      "model_calls": 31,
+      "expected_rows": 8,
+      "observed_rows": 8,
+      "matched_rows": 8,
+      "rows": [
+        {
+          "reference_sku": "MAT-001188",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            741,
+            820,
+            799
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001192",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            799,
+            820,
+            855
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001203",
+          "observed_unit_matches": true,
+          "observed_qty": 6,
+          "quantity_box": [
+            669,
+            855,
+            820,
+            912
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001210",
+          "observed_unit_matches": true,
+          "observed_qty": 24,
+          "quantity_box": [
+            669,
+            912,
+            820,
+            968
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001216",
+          "observed_unit_matches": true,
+          "observed_qty": 16,
+          "quantity_box": [
+            669,
+            968,
+            820,
+            1024
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001221",
+          "observed_unit_matches": true,
+          "observed_qty": 8,
+          "quantity_box": [
+            669,
+            1024,
+            820,
+            1080
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001230",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            669,
+            1080,
+            820,
+            1136
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001240",
+          "observed_unit_matches": true,
+          "observed_qty": 2,
+          "quantity_box": [
+            669,
+            1136,
+            820,
+            1192
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        }
+      ],
+      "routing_matches": true,
+      "expected_qty": [
+        12,
+        12,
+        6,
+        24,
+        16,
+        8,
+        1,
+        2
+      ],
+      "changed_pixels": 0
+    },
+    "change-order-only": {
+      "source": "jquick",
+      "page": 1,
+      "photo_sha256": "68eb22c240c99bd1a0e913b461af289586be553e724dcd5b8bad59f6eed02ccc",
+      "image_size": [
+        1191,
+        1684
+      ],
+      "orientation": [
+        0,
+        0
+      ],
+      "state": "review",
+      "issues": [
+        "embedded"
+      ],
+      "model_calls": 31,
+      "expected_rows": 8,
+      "observed_rows": 8,
+      "matched_rows": 8,
+      "rows": [
+        {
+          "reference_sku": "MAT-001188",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            741,
+            820,
+            799
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001192",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            799,
+            820,
+            855
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001203",
+          "observed_unit_matches": true,
+          "observed_qty": 6,
+          "quantity_box": [
+            669,
+            855,
+            820,
+            912
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001210",
+          "observed_unit_matches": true,
+          "observed_qty": 24,
+          "quantity_box": [
+            669,
+            912,
+            820,
+            968
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001216",
+          "observed_unit_matches": true,
+          "observed_qty": 16,
+          "quantity_box": [
+            669,
+            968,
+            820,
+            1024
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001221",
+          "observed_unit_matches": true,
+          "observed_qty": 8,
+          "quantity_box": [
+            669,
+            1024,
+            820,
+            1080
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001230",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            669,
+            1080,
+            820,
+            1136
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001240",
+          "observed_unit_matches": true,
+          "observed_qty": 2,
+          "quantity_box": [
+            669,
+            1136,
+            820,
+            1192
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        }
+      ],
+      "routing_matches": true,
+      "expected_qty": [
+        12,
+        12,
+        6,
+        24,
+        16,
+        8,
+        1,
+        2
+      ],
+      "changed_pixels": 944
+    },
+    "change-receipt-only": {
+      "source": "jquick",
+      "page": 1,
+      "photo_sha256": "f63c98cd1ae650f21da0bd4aa89fb5aba27152d55084cbb7a7fe836d66a95ad5",
+      "image_size": [
+        1191,
+        1684
+      ],
+      "orientation": [
+        0,
+        0
+      ],
+      "state": "review",
+      "issues": [
+        "embedded"
+      ],
+      "model_calls": 31,
+      "expected_rows": 8,
+      "observed_rows": 8,
+      "matched_rows": 8,
+      "rows": [
+        {
+          "reference_sku": "MAT-001188",
+          "observed_unit_matches": true,
+          "observed_qty": 16,
+          "quantity_box": [
+            669,
+            741,
+            820,
+            799
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001192",
+          "observed_unit_matches": true,
+          "observed_qty": 8,
+          "quantity_box": [
+            669,
+            799,
+            820,
+            855
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001203",
+          "observed_unit_matches": true,
+          "observed_qty": 1,
+          "quantity_box": [
+            669,
+            855,
+            820,
+            912
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001210",
+          "observed_unit_matches": true,
+          "observed_qty": 2,
+          "quantity_box": [
+            669,
+            912,
+            820,
+            968
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001216",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            968,
+            820,
+            1024
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001221",
+          "observed_unit_matches": true,
+          "observed_qty": 12,
+          "quantity_box": [
+            669,
+            1024,
+            820,
+            1080
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001230",
+          "observed_unit_matches": true,
+          "observed_qty": 6,
+          "quantity_box": [
+            669,
+            1080,
+            820,
+            1136
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        },
+        {
+          "reference_sku": "MAT-001240",
+          "observed_unit_matches": true,
+          "observed_qty": 24,
+          "quantity_box": [
+            669,
+            1136,
+            820,
+            1192
+          ],
+          "checks": {
+            "unique_sku": true,
+            "qty": true,
+            "unit": true,
+            "caption": true,
+            "physical_cell": true
+          },
+          "matched": true
+        }
+      ],
+      "routing_matches": true,
+      "expected_qty": [
+        16,
+        8,
+        1,
+        2,
+        12,
+        12,
+        6,
+        24
+      ],
+      "changed_pixels": 952
+    }
+  },
+  "reader_commit": "a77a4103d9bfb46ef5b01d286f016dd104e3ebda",
+  "first_run_same_image_hashes_and_row_results": {
+    "at": "2026-12-05T02:12:14+00:00",
+    "batch_seconds": 37.46,
+    "model_calls": 93,
+    "draft_rows": 0
+  }
+}

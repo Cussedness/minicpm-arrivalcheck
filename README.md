@@ -31,6 +31,20 @@
 
 这四页是用于开发和复测的公开示例。没有与示例配套的独立采购清单，复现程序使用一张无关的控制清单，草稿为零行。在本机报告里，可以点击识别出的表头和实收数，核对它们在整页中的位置。公开结果只收录明细字段、坐标和评分，原始 PDF 可在来源站点查看。
 
+### 首次遇到三张新页面
+
+把上一版程序冻结在 `bec53d7`，另选三份公开资料，先公开原始文件的校验值和逐行评分规则，再运行本机 MiniCPM。前两页一共印有 10 行明细。评分要求货号、行内单位或空白、实际数量、数量列标题都正确，标出的原图位置还必须覆盖实收格并避开订单数或单价。[评分规则的固定版本](https://github.com/Cussedness/minicpm-arrivalcheck/blob/da66f40577d7676a785c0f084cc936870be75027/benchmarks/unseen-pages.json)
+
+| 完整页面 | 冻结版首次测试 | 修正后的同页复测 |
+|---|---|---|
+| 深色表头的入库验收样单，订单数和实收数逐行相同 | 读对并定位 0 / 8 行 | 8 / 8 行，逐行单位保留空白 |
+| 演示文稿里拍歪的签收照片，数量旁边有单价 | 读对并定位 0 / 2 行 | 2 / 2 行，逐行货号、1 瓶和原图数量格都符合标注 |
+| 供应商平台上的两张送货单，五行实收栏均为空 | 同页多单，实收数字 0 个 | 同页多单，实收数字 0 个 |
+
+两版都将三页转入复核，入库草稿为 0 行。冻结版运行 33.9 秒，修正后运行 52.6 秒。首次测试暴露了深色表头和照片倾斜两个漏读原因，改进后同页逐行结果为 10 / 10。这些资料覆盖的版式和数量有限，真实现场的处理表现还需要配套采购清单验证。[首次实测原始评分](evidence/unseen-pages/frozen.json) · [修正后逐行读数与坐标](evidence/unseen-pages/adapted.json) · [完整说明与原始出处](https://cussedness.github.io/minicpm-arrivalcheck/public-pages/)
+
+在同一张八行虚构验收单上，另做了两张对照图。只改八行订单数，程序仍读出原来的八个实收数；只改八行实收数，程序逐行跟随新的数值，两次都指向实收格。以第一行为例，订单数从 12 改成 16 时读出 12，实收数从 12 改成 16 时读出 16。两列的合计始终是 81。原图和两张对照图都使用无关采购清单，入库草稿为 0 行。[八行对照得分](evidence/unseen-pages/quantity-swap.json) · [36 张自制样张与四张开发样页的回归实测](evidence/unseen-pages/regression.json)
+
 ## 这批样张测到了什么
 
 在 Windows 11、RTX 1000 Ada 笔记本显卡上，MiniCPM-OCR 1.0 完成 93 次本地识别，16 张样单共耗时 53.1 秒。4 张进入入库草稿，11 张转人工复核，1 张判为重复。草稿中的 10 行物料、单位、数量和来源与预标注完全一致。
@@ -131,6 +145,14 @@ python evaluate.py runs/my-demo
 ```powershell
 python -m pip install pypdfium2==4.30.0
 python probe_public_pages.py my-public-pdfs --out runs/public-pages-check
+```
+
+三张新页面的原始 PDF 及本机文件名列在 `benchmarks/unseen-pages.json`。用同一渲染器运行下面的命令，可以复现当前版，或在另一个检出目录指定首次测试的冻结版。每次使用新的输出目录，避免覆盖原始记录。
+
+```powershell
+python probe_unseen_pages.py my-new-pdfs --out runs/new-pages-current
+python probe_unseen_pages.py my-new-pdfs --reader path-to-bec53d7 --out runs/new-pages-frozen
+python probe_quantity_swap.py my-new-pdfs --out runs/quantity-swap
 ```
 
 本项目使用无推测解码的本地服务，源码和虚构样张使用了 AI 辅助开发和制图。第三方公开表格的核验记录附原始出处与复现坐标。模型和部署方法见 [OpenBMB 模型卡](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf) 和 [官方部署指南](https://github.com/OpenBMB/MiniCPM-OCR/blob/main/docs/llamacpp_deploy.md)。
