@@ -9,6 +9,7 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from PIL import Image, ImageOps, ImageStat
+from table_grid import groups, page_grids
 
 
 SKU_HEADERS = {"商品编码", "商品编号", "商品货号", "物料编码", "物料编号", "物料代码",
@@ -16,7 +17,7 @@ SKU_HEADERS = {"商品编码", "商品编号", "商品货号", "物料编码", "
 UNIT_HEADERS = {"单位", "计量单位", "送货单位"}
 DELIVERY_HEADERS = {"实送数量", "实送数", "送货数量", "本次送货数量", "交货数量",
                     "本次交货数量", "交付数量", "实交数量", "实发数量", "发货数量",
-                    "本次发货数量", "发货数"}
+                    "本次发货数量", "发货数", "实收数量", "本次实收数量", "实际入库数量"}
 # An unqualified 数量 can stand for delivery quantity only when every other
 # caption has a known, non-competing meaning. An unfamiliar count stays in review.
 GENERIC_QTY_CONTEXT = SKU_HEADERS | UNIT_HEADERS | {
@@ -62,15 +63,6 @@ class LocalOCR:
         trace.append({"step": step, "row": row, "prompt": prompt, "raw": value,
                       "seconds": elapsed, "view": list(image.size), "stop": choice.get("finish_reason")})
         return value if choice.get("finish_reason") == "stop" else ""
-
-
-def groups(indices, max_thickness=None):
-    runs = []
-    for x in indices:
-        if not runs or x > runs[-1][-1] + 1:
-            runs.append([])
-        runs[-1].append(x)
-    return [round(sum(run) / len(run)) for run in runs if max_thickness is None or len(run) <= max_thickness]
 
 
 def ruled_grid(image):
@@ -180,6 +172,19 @@ def has_contrast(cell):
     return light - dark >= 30
 
 
+def ink_box(cell, background):
+    mask = cell.point(lambda value: 255 if value < background - 35 else 0)
+    box = mask.getbbox()
+    if box and box[2] - box[0] >= 2 and box[3] - box[1] >= 5 and mask.histogram()[255] >= 8:
+        return box
+    return None
+
+
+def caption_text(raw):
+    value = re.sub(r"\s+", "", normalized(raw)).upper()
+    return value if any(char.isalnum() for char in value) else ""
+
+
 def read_captions(ocr, view, grid, trace):
     columns, bounds = grid
     top, bottom = bounds[:2]
@@ -193,12 +198,44 @@ def read_captions(ocr, view, grid, trace):
                 cell = ImageOps.expand(cell.resize((cell.width*factor, cell.height*factor),
                                                    Image.Resampling.LANCZOS), border=4, fill="white")
             raw = ocr.read(cell, "Text Recognition:", "read_column", trace)
-            caption = re.sub(r"\s+", "", normalized(raw)).upper()
+            caption = caption_text(raw)
         else:
             trace.append({"step": "read_column", "reason": "no discernible ink in column caption"})
         trace[-1]["column"] = position
         headers.append({"label": caption, "box": [left, top, right, bottom]})
     return headers
+
+
+def recover_small_caption(ocr, view, headers, trace):
+    labels = [h["label"] for h in headers]
+    missing = [role for role in (SKU_HEADERS, UNIT_HEADERS) if not role.intersection(labels)]
+    if (len(missing) != 1 or not all(labels)
+            or not (DELIVERY_HEADERS | {"数量"}).intersection(labels)):
+        return
+    known = GENERIC_QTY_CONTEXT | DELIVERY_HEADERS
+    for position, header in enumerate(headers, 1):
+        if header["label"] in known:
+            continue
+        left, top, right, bottom = header["box"]
+        if bottom - top > 32:
+            continue
+        cell = inner_cell(view, left, top, right, bottom)
+        box = ink_box(cell, ImageStat.Stat(cell).median[0])
+        if not box:
+            continue
+        physical = view.crop((left + 1, top + 1, right, bottom))
+        tight = cell.crop(box)
+        enlarged = tight.resize((tight.width * 6, tight.height * 6), Image.Resampling.NEAREST)
+        readings = []
+        for image in (physical, enlarged):
+            raw = ocr.read(ImageOps.expand(image, border=18, fill="white"), "Text Recognition:",
+                           "reread_column", trace)
+            trace[-1]["column"] = position
+            readings.append(caption_text(raw))
+        # An unrecognized caption acquires a field meaning only when both new
+        # views independently give the same exact name for the missing field.
+        if readings[0] == readings[1] and readings[0] in missing[0]:
+            header["label"] = readings[0]
 
 
 def resolve_columns(labels):
@@ -245,7 +282,16 @@ def read_items(ocr, view, grid, headers, mapping, trace):
         cell = inner_cell(view, qty_left, top, qty_right, bottom)
         histogram = cell.histogram()
         dark_fraction = sum(histogram[:110]) / (cell.width * cell.height)
-        ink_present = (ImageStat.Stat(cell).median[0] >= 170 and 0.001 < dark_fraction < 0.4)
+        background = ImageStat.Stat(cell).median[0]
+        ink_present = (background >= 170 and 0.001 < dark_fraction < 0.4)
+        if background >= 170 and dark_fraction <= 0.001:
+            # A single small digit in a tall, mostly empty cell can occupy
+            # less than 0.1% of the area. A uniformly blank cell has no glyph.
+            box = ink_box(cell, background)
+            if box and (box[2] - box[0]) * (box[3] - box[1]) < 0.15 * cell.width * cell.height:
+                glyph = cell.crop(box)
+                cell = glyph.resize((glyph.width * 6, glyph.height * 6), Image.Resampling.NEAREST)
+                ink_present = True
         if ink_present:
             # A second view has neither the order quantity nor the model's first answer.
             cell.thumbnail((640, 256))
@@ -269,6 +315,42 @@ def read_items(ocr, view, grid, headers, mapping, trace):
     return items
 
 
+def recover_page_table(ocr, view, result):
+    """Prefill a review from a page containing a table, UI panels or a merged footer."""
+    grids = page_grids(view)
+    result["read_error"] = "layout"
+    if len(grids) > 12:
+        result["read_error"] = "multiple_tables"
+        return
+    candidates = []
+    for grid in grids:
+        trace = result["trace"]
+        start = len(trace)
+        headers = read_captions(ocr, view, grid, trace)
+        recover_small_caption(ocr, view, headers, trace)
+        table_box = [grid[0][0], grid[1][0], grid[0][-1], grid[1][-1]]
+        for step in trace[start:]:
+            step["table_box"] = table_box
+        labels = [header["label"] for header in headers]
+        if (all(label and label != "###" for label in labels)
+                and SKU_HEADERS.intersection(labels) and UNIT_HEADERS.intersection(labels)):
+            candidates.append((grid, headers, resolve_columns(labels)))
+    if len(candidates) > 1:
+        result["read_error"] = "multiple_tables"
+        return
+    if candidates:
+        grid, headers, mapping = candidates[0]
+        result["columns"] = headers
+        result["column_map"] = mapping
+        if mapping is None:
+            result["read_error"] = "columns"
+            return
+        result["items"] = read_items(ocr, view, grid, headers, mapping, result["trace"])
+        # Only the item table has been identified. A table embedded in a guide
+        # or screenshot does not establish a complete, independently matched note.
+        result["read_error"] = "embedded"
+
+
 def recognize(ocr, path):
     import hashlib
     result = {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -279,7 +361,7 @@ def recognize(ocr, path):
         view, grid, orientation = align(original)
         result["orientation"] = list(orientation)
         if grid is None:
-            result["read_error"] = "layout"
+            recover_page_table(ocr, original, result)
             return result
         result["dn"], result["po"] = read_header(ocr, view, grid[1][0], result["trace"])
         if not result["dn"] or not result["po"]:

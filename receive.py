@@ -20,6 +20,7 @@ ISSUES = {
     "order_overlap": "同一采购单对应多张送货单",
     "rescan_mismatch": "补拍无法与原图相互印证",
     "header": "单号读取不完整", "layout": "无法定位明细表网格",
+    "embedded": "已读出页内明细，请核实所属单据", "multiple_tables": "整页明细区域有歧义",
     "columns": "无法唯一确认商品编码、单位和实送数量列", "service": "模型服务中断",
     "input": "输入或模型响应无法解析",
 }

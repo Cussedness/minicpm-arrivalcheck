@@ -29,7 +29,7 @@ details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}summar
 "use strict";
 const {docs,run}=JSON.parse(document.querySelector("#data").textContent);
 const names={pass:"可入草稿",review:"待复核",duplicate:"重复单",superseded:"已补拍"};
-const steps={read_header:"识别单号",reread_header:"重读单号",read_column:"识别列标题",read_line:"提取明细",verify_qty:"单独核验数量",retry_qty:"增强数字图像重读",request_clear_photo:"请求补拍数量",read_failed:"识别中断"};
+const steps={read_header:"识别单号",reread_header:"重读单号",read_column:"识别列标题",reread_column:"从小号字迹复读列标题",read_line:"提取明细",verify_qty:"单独核验数量",retry_qty:"增强数字图像重读",request_clear_photo:"请求补拍数量",read_failed:"识别中断"};
 const get=id=>document.getElementById(id);
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function state(s){return node("span",names[s],"state "+s)}
@@ -66,6 +66,8 @@ function advice(i){switch(i.kind){
  case "short":return "清单要求 "+i.expected+"，实送 "+i.seen+"，相差 "+(i.expected-i.seen)+"。请点数或联系补货。";
  case "over":return "清单要求 "+i.expected+"，实送 "+i.seen+"，多出 "+(i.seen-i.expected)+"。请确认交接数量。";
  case "unit":return "采购单位为「"+i.expected+"」，送货单位为「"+i.seen+"」。请核实单位与包装规格。";
+ case "embedded":return "商品行已从整页自动提取。请对照单据原件，核实这张表的送货单号、采购单号和缺失字段。";
+ case "multiple_tables":return "本页含有多个可能的明细区域。请核实各表所属单据，分别提供清晰的整张原单。";
  case "missing":return "清单包含该编码，要求 "+i.expected+"。送货单未检出该行，请核对原件。";
  case "conflict":return "相同单号出现不同或不完整的明细。请确认有效版本。涉及 "+i.seen+"。";
  case "order_overlap":return "多张送货单引用同一采购单。请确认分批交付记录，核实总量。涉及 "+i.seen+"。";
