@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 from PIL import Image, ImageDraw
 
-from read_note import ink_box, recover_page_table, recover_small_caption, resolve_columns
-from table_grid import page_grids
+from read_note import caption_polarity, ink_box, recover_page_table, recover_small_caption, resolve_columns, sku_value
+from table_grid import camera_grids, page_grids
 
 
 def draw_table(pen, xs, ys):
@@ -42,11 +42,58 @@ class EmbeddedTables(unittest.TestCase):
         self.assertEqual(result["items"], [])
         self.assertNotIn("column_map", result)
 
+    def test_shaded_captions_adjoin_data_but_a_separate_banner_does_not(self):
+        page = Image.new("L", (500, 400), 248)
+        pen = ImageDraw.Draw(page)
+        xs = [68, 177, 281, 419]
+        draw_table(pen, xs, [166, 199, 232])
+        pen.rectangle((68, 116, 419, 132), fill=65)
+        pen.rectangle((68, 140, 419, 165), fill=65)
+        for x, name in zip(xs, ["SKU", "Unit", "Qty"]):
+            pen.text((x + 12, 146), name, fill=245)
+        [(columns, rows)] = page_grids(page)
+        self.assertEqual(columns, xs)
+        self.assertEqual((rows[0], rows[2:]), (140, [199, 232]))
+        self.assertLessEqual(abs(rows[1] - 166), 2)
+        self.assertGreater(caption_polarity(page.crop((70, 141, 175, 164))).getpixel((1, 1)), 230)
+        pen.rectangle((68, 140, 419, 165), fill=248)
+        self.assertEqual(page_grids(page), [(xs, [166, 199, 232])])
+
+    def test_camera_table_can_have_gradually_converging_dividers(self):
+        page = Image.new("L", (640, 500), 180)
+        pen = ImageDraw.Draw(page)
+        xs, ys = [120, 228, 342, 458, 518], [180, 209, 248, 291]
+        shifts = [-5, -2, 0, 2, 5]
+        for x, shift in zip(xs, shifts):
+            pen.line((x, ys[0], x + shift, ys[-1]), fill=134, width=1)
+        for y in ys:
+            advance = (y - ys[0]) / (ys[-1] - ys[0])
+            pen.line((round(xs[0] - 5*advance), y, round(xs[-1] + 5*advance), y), fill=133, width=1)
+        grids = camera_grids(page)
+        self.assertEqual(len(grids), 1)
+        columns, rows = grids[0]
+        self.assertEqual(rows, ys)
+        self.assertEqual(len(columns), len(xs))
+        self.assertTrue(all(abs(got - want) <= 5 for got, want in zip(columns, xs)))
+
     def test_ordered_amount_is_distinct_from_actual_stock_received(self):
         self.assertEqual(resolve_columns(["商品编码", "采购数量", "实际入库数量", "计量单位"]),
                          {"sku": 1, "qty": 3, "unit": 4})
         self.assertIsNone(resolve_columns(["商品编码", "采购数量", "计量单位"]))
         self.assertIsNone(resolve_columns(["商品编码", "实收数量", "发货数量", "计量单位"]))
+
+    def test_missing_unit_prefills_only_an_explicit_received_column_in_review(self):
+        headings = ["物料编码", "订单数量", "实收数量"]
+        self.assertIsNone(resolve_columns(headings))
+        self.assertEqual(resolve_columns(headings, allow_missing_unit=True), {"sku": 1, "unit": None, "qty": 3})
+        for pair in (["货号", "数量"], ["货号", "订单数量"], ["货号", "实收数量", "发货数量"]):
+            self.assertIsNone(resolve_columns(pair, allow_missing_unit=True))
+        self.assertEqual(resolve_columns(["货号", "品牌", "单位", "数量", "单价(元)", "金额(元)"])["qty"], 4)
+
+    def test_wrapped_code_suffix_and_multiple_codes(self):
+        self.assertEqual(sku_value("AB-0198\n2g"), "AB-01982G")
+        self.assertIsNone(sku_value("AB-0198\nCD-0199"))
+        self.assertIsNone(sku_value("AB-0198 25"))
 
     def test_blank_and_single_speck_are_distinct_from_a_sparse_glyph(self):
         cell = Image.new("L", (110, 140), 245)

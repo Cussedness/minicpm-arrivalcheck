@@ -9,7 +9,7 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from PIL import Image, ImageOps, ImageStat
-from table_grid import groups, page_grids
+from table_grid import camera_grids, groups, page_grids
 
 
 SKU_HEADERS = {"商品编码", "商品编号", "商品货号", "物料编码", "物料编号", "物料代码",
@@ -23,7 +23,7 @@ DELIVERY_HEADERS = {"实送数量", "实送数", "送货数量", "本次送货�
 GENERIC_QTY_CONTEXT = SKU_HEADERS | UNIT_HEADERS | {
     "数量", "物料名称", "商品名称", "货品名称", "品名", "名称", "规格", "规格型号",
     "商品名称/规格", "名称/规格", "序号", "订单行号", "批号", "批次", "备注",
-    "单价", "金额", "含税单价", "含税金额",
+    "品牌", "单价", "金额", "单价(元)", "金额(元)", "含税单价", "含税金额",
 }
 
 
@@ -125,6 +125,14 @@ def qty_value(raw):
     return int(value) if re.fullmatch(r"(?:0|[1-9]\d{0,5})", value, re.ASCII) else None
 
 
+def sku_value(raw):
+    value = normalized(raw)
+    # A long printed SKU can wrap mid-token. Join a short alphanumeric suffix
+    # on its own line, never two complete codes or an inline list.
+    wrapped = re.fullmatch(r"([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+)\r?\n\s*([A-Za-z0-9]{1,3})", value)
+    return code_value("".join(wrapped.groups()) if wrapped else value)
+
+
 def key_fields(ocr, image, keys, step, trace, row=None):
     names = ", ".join('"' + name + '"' for name in keys)
     prompt = f'Extract the {names}. Format the output as a JSON object with keys: {names}. If an item is not in the image, use "###".'
@@ -185,12 +193,19 @@ def caption_text(raw):
     return value if any(char.isalnum() for char in value) else ""
 
 
+def caption_polarity(cell):
+    gray = cell.convert("L")
+    if ImageStat.Stat(gray).median[0] < 145:
+        return ImageOps.autocontrast(ImageOps.invert(gray))
+    return cell
+
+
 def read_captions(ocr, view, grid, trace):
     columns, bounds = grid
     top, bottom = bounds[:2]
     headers = []
     for position, (left, right) in enumerate(zip(columns, columns[1:]), 1):
-        cell = inner_cell(view, left, top, right, bottom)
+        cell = caption_polarity(inner_cell(view, left, top, right, bottom))
         caption = ""
         if has_contrast(cell):
             if cell.height < 32:
@@ -238,12 +253,14 @@ def recover_small_caption(ocr, view, headers, trace):
             header["label"] = readings[0]
 
 
-def resolve_columns(labels):
-    """Return one-based positions only when all three business fields are unambiguous."""
+def resolve_columns(labels, allow_missing_unit=False):
+    """Resolve one-based positions. Only a review can omit the unit column."""
     if any(label in ("", "###") for label in labels):
         return None
     choices = {role: [i for i, label in enumerate(labels, 1) if label in accepted]
                for role, accepted in (("sku", SKU_HEADERS), ("unit", UNIT_HEADERS), ("qty", DELIVERY_HEADERS))}
+    if allow_missing_unit and not choices["unit"] and len(choices["qty"]) == len(choices["sku"]) == 1:
+        return {"sku": choices["sku"][0], "unit": None, "qty": choices["qty"][0]}
     if not choices["qty"] and set(labels) <= GENERIC_QTY_CONTEXT:
         choices["qty"] = [i for i, label in enumerate(labels, 1) if label == "数量"]
     if any(len(matches) != 1 for matches in choices.values()):
@@ -261,25 +278,35 @@ def selected_cells(view, intervals, top, bottom):
     return strip
 
 
-def read_items(ocr, view, grid, headers, mapping, trace):
+def read_items(ocr, view, grid, headers, mapping, trace, camera=False):
     columns, bounds = grid
     left, right = columns[0], columns[-1]
-    positions = [mapping[role] - 1 for role in ("sku", "unit", "qty")]
+    roles = [role for role in ("sku", "unit", "qty") if mapping[role] is not None]
+    positions = [mapping[role] - 1 for role in roles]
     intervals = [(columns[i], columns[i+1]) for i in positions]
     keys = [headers[i]["label"] for i in positions]
-    header = selected_cells(view, intervals, bounds[0], bounds[1])
-    qty_left, qty_right = intervals[2]
+    header = caption_polarity(selected_cells(view, intervals, bounds[0], bounds[1]))
+    qty_left, qty_right = intervals[-1]
     items = []
     for idx, (top, bottom) in enumerate(zip(bounds[1:-1], bounds[2:]), 1):
         # Ordered quantities, box counts, prices and numeric remarks never enter the row prompt.
         line = selected_cells(view, intervals, top, bottom)
         fields = key_fields(ocr, join_rows(header, line), keys, "read_line", trace, idx)
         sku_left, sku_right = intervals[0]
-        unit_left, unit_right = intervals[1]
-        sku = code_value(fields.get(keys[0])) if has_contrast(inner_cell(view, sku_left, top, sku_right, bottom)) else None
-        unit = normalized(fields.get(keys[1])) if has_contrast(inner_cell(view, unit_left, top, unit_right, bottom)) else None
-        quantity = qty_value(fields.get(keys[2]))
+        sku = sku_value(fields.get(keys[0])) if has_contrast(inner_cell(view, sku_left, top, sku_right, bottom)) else None
+        unit = None
+        if "unit" in roles:
+            unit_left, unit_right = intervals[1]
+            if has_contrast(inner_cell(view, unit_left, top, unit_right, bottom)):
+                unit = normalized(fields.get(keys[1]))
+        quantity = qty_value(fields.get(keys[-1]))
         cell = inner_cell(view, qty_left, top, qty_right, bottom)
+        if camera and 125 < ImageStat.Stat(cell).median[0] < 190:
+            # Dim paper carries a lower background value. Require an actual
+            # darker glyph before lifting contrast in this review-only view.
+            bg = ImageStat.Stat(cell).median[0]
+            if ink_box(cell, bg):
+                cell = cell.point(lambda value: min(255, round(value * 245 / bg)))
         histogram = cell.histogram()
         dark_fraction = sum(histogram[:110]) / (cell.width * cell.height)
         background = ImageStat.Stat(cell).median[0]
@@ -319,6 +346,15 @@ def recover_page_table(ocr, view, result):
     """Prefill a review from a page containing a table, UI panels or a merged footer."""
     grids = page_grids(view)
     result["read_error"] = "layout"
+    camera = False
+    if not grids:
+        for angle in (0, -0.75, 0.75, -1.5, 1.5, -2.25, 2.25, -3, 3):
+            aligned = view if not angle else view.rotate(angle, Image.Resampling.BICUBIC, fillcolor="white")
+            grids = camera_grids(aligned)
+            if grids:
+                view, camera = aligned, True
+                result["orientation"] = [0, angle]
+                break
     if len(grids) > 12:
         result["read_error"] = "multiple_tables"
         return
@@ -332,9 +368,10 @@ def recover_page_table(ocr, view, result):
         for step in trace[start:]:
             step["table_box"] = table_box
         labels = [header["label"] for header in headers]
+        mapping = resolve_columns(labels, allow_missing_unit=True)
         if (all(label and label != "###" for label in labels)
-                and SKU_HEADERS.intersection(labels) and UNIT_HEADERS.intersection(labels)):
-            candidates.append((grid, headers, resolve_columns(labels)))
+                and SKU_HEADERS.intersection(labels) and (UNIT_HEADERS.intersection(labels) or mapping)):
+            candidates.append((grid, headers, mapping))
     if len(candidates) > 1:
         result["read_error"] = "multiple_tables"
         return
@@ -345,7 +382,15 @@ def recover_page_table(ocr, view, result):
         if mapping is None:
             result["read_error"] = "columns"
             return
-        result["items"] = read_items(ocr, view, grid, headers, mapping, result["trace"])
+        result["items"] = read_items(ocr, view, grid, headers, mapping, result["trace"], camera=camera)
+        items = result["items"]
+        if (len(items) > 1 and 1 not in mapping.values()
+                and all(items[-1][key] is None for key in ("sku", "qty", "unit", "first_qty"))):
+            cols, rows = grid
+            label = inner_cell(view, cols[0], rows[-2], cols[1], rows[-1])
+            text = ocr.read(label, "Text Recognition:", "read_footer_label", result["trace"], items[-1]["row"])
+            if re.fullmatch(r"(?:入库|验收|送货|物料|商品)?(?:金额|数量|货款)?(?:合计|小计|总计)", caption_text(text)):
+                items.pop()
         # Only the item table has been identified. A table embedded in a guide
         # or screenshot does not establish a complete, independently matched note.
         result["read_error"] = "embedded"
