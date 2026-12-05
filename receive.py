@@ -19,7 +19,8 @@ ISSUES = {
     "unknown_order": "采购单号不在本批次", "conflict": "同一送货单号的版本冲突",
     "order_overlap": "同一采购单对应多张送货单",
     "rescan_mismatch": "补拍无法与原图相互印证",
-    "header": "单号读取不完整", "layout": "无法定位四列明细表", "service": "模型服务中断",
+    "header": "单号读取不完整", "layout": "无法定位明细表网格",
+    "columns": "无法唯一确认商品编码、单位和实送数量列", "service": "模型服务中断",
     "input": "输入或模型响应无法解析",
 }
 

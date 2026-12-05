@@ -11,6 +11,8 @@ header{border-top:5px solid var(--teal);border-bottom:1px solid var(--line);back
 #list{max-height:68vh;overflow-y:auto}.entry{width:100%;background:#fff;border:0;border-top:1px solid #edf0ef;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-left:3px solid transparent}.entry.active{background:#eef6f3;border-left-color:var(--teal)}.entry strong{display:block;font:600 15px var(--mono)}.entry small{font-size:12px}.state{font-weight:600;font-size:12px;border-radius:4px;padding:2px 7px;white-space:nowrap}
 .pass{color:#096044;background:var(--soft)}.review{color:#893711;background:var(--warn)}.duplicate,.superseded{color:#46576a;background:#e7ecf3}
 .related{padding:8px 10px;margin-bottom:8px;background:#eef3f7}.related button{border:0;background:transparent;padding:2px 0;color:#18587b;text-decoration:underline}
+.captions{margin:10px 0 0;font-size:13px}.captions p{margin:3px 0}.captions button{border:1px solid #cfd9d6;background:#fff;border-radius:3px;padding:2px 5px;margin:2px 3px 0 0;font-size:12px}.captions .picked{background:#e5f3ec;border-color:#74a99b}
+.study{max-width:1286px;margin:10px auto 16px;padding:14px 18px;background:#e6f0eb;border-left:4px solid #287664;color:#173e37}.study strong{font-size:17px}.study p{margin:4px 0}.study button{background:#fff;border:1px solid #87aa9d;color:#164f43;border-radius:4px;margin:5px 8px 0 0;padding:3px 9px}.study small{display:block}.old{font-size:13px;color:#4e6061;margin:4px 0 10px}
 .detailhead{padding:17px 20px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.detailhead h2{font:600 22px var(--mono);margin-bottom:3px}.content{padding:15px 20px 21px}h3{font-size:16px;margin:0 0 7px}
 .columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:19px}.paper-stage{border:1px solid var(--line);padding:8px;background:#e9efeb;border-radius:5px}.paper{position:relative;line-height:0}.paper img{width:100%;height:auto}#highlight{position:absolute;border:2px solid #ae4f15;background:#de8b3722;pointer-events:none}.imgcap{margin-top:5px;font-size:12px;color:var(--muted)}.actions{padding:9px 0 11px}.issue{margin-bottom:6px;padding:9px 11px;background:#faf0e7;color:var(--rust);border-left:3px solid #bb6c43}.issue b{display:block}.issue span{font-size:13px}.clear{padding:8px 10px;background:var(--soft);color:var(--teal)}
 table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500}td,th{padding:6px 4px;border-bottom:1px solid var(--line)}td.num{font:15px var(--mono)}td button{font:13px var(--mono);background:white;border:1px solid var(--line);border-radius:3px;padding:2px 4px}td small{display:block}
@@ -20,13 +22,14 @@ details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}summar
 </style></head>
 <body><header><div class="head"><div><h1>到货对单助手</h1><p>采购清单与送货单逐行核对 · 本地 MiniCPM-OCR 1.0</p></div><button id="dl">下载入库草稿</button></div></header>
 <section class="metrics" id="metrics" aria-label="批次统计"></section>
+<section id="study" class="study" aria-label="版本对照" hidden></section>
 <main><aside class="panel sidebar"><div class="sidehead"><h2>本批单据</h2><select id="filter" aria-label="筛选处理结果"><option value="all">全部</option><option value="review">待复核</option><option value="pass">可入草稿</option><option value="duplicate">重复单</option></select></div><nav id="list" aria-label="选择单据"></nav></aside><article class="panel" id="detail"></article></main><footer id="foot"></footer>
 <script id="data" type="application/json"><!--RUN_DATA--></script>
 <script>
 "use strict";
 const {docs,run}=JSON.parse(document.querySelector("#data").textContent);
 const names={pass:"可入草稿",review:"待复核",duplicate:"重复单",superseded:"已补拍"};
-const steps={read_header:"识别单号",reread_header:"重读单号",read_line:"提取明细",verify_qty:"单独核验数量",retry_qty:"增强数字图像重读",request_clear_photo:"请求补拍数量",read_failed:"识别中断"};
+const steps={read_header:"识别单号",reread_header:"重读单号",read_column:"识别列标题",read_line:"提取明细",verify_qty:"单独核验数量",retry_qty:"增强数字图像重读",request_clear_photo:"请求补拍数量",read_failed:"识别中断"};
 const get=id=>document.getElementById(id);
 function node(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function state(s){return node("span",names[s],"state "+s)}
@@ -40,6 +43,16 @@ for(const [n,label] of metrics){
  const m=node("div",undefined,"metric");m.append(node("b",n),node("span",label));get("metrics").append(m);
 }
 let selected=docs.find(d=>d.replaced_by)||docs.find(d=>d.issues.some(i=>i.kind==="short"))||docs[0];
+if(run.comparison){
+ const c=run.comparison,bar=get("study");bar.hidden=false;
+ bar.append(node("strong","同一批 "+c.compared+" 张虚构单据的版本对照"),
+            node("p","处理决定判对 "+c.before.correct+" → "+c.after.correct+" 张，应复核却进入草稿 "+c.before.false_passes+" → "+c.after.false_passes+" 张。"),
+            node("small","同一批照片和采购清单。旧版用时 "+c.before.seconds.toFixed(1)+" 秒，新版 "+c.after.seconds.toFixed(1)+" 秒。其余 "+c.outside_comparison.length+" 张纯数字货号单只计入新版完整测试。"));
+ for(const file of c.previous_false_pass_files){
+  const doc=docs.find(d=>d.file===file),b=node("button","查看旧版误放的 "+doc.dn);
+  b.type="button";b.onclick=()=>{get("filter").value="all";selected=doc;showList()};bar.append(b);
+ }
+}
 function relatedPhoto(text,label,file){
  const box=node("div",undefined,"related"),button=node("button",label+" "+file);
  button.type="button";
@@ -60,21 +73,32 @@ function advice(i){switch(i.kind){
  case "rescan_mismatch":return "补拍未能只补齐原图的缺失数量。请核对单号和两张照片上原已清晰的明细。涉及 "+i.seen+"。";
  case "extra":return "该商品编码没有对应的采购行，请核对送货归属。";
  case "unknown_order":return "请核实采购单号并补充对应的采购清单。";
+ case "columns":return "请点开原图表头，核实哪列记录本次实送数量，以及对应的商品和单位。列名缺失或有多种解释时，本单进入人工复核。";
+ case "layout":return "请查看表格是否完整入镜，必要时补拍整页或按原件人工核对。";
  default:return "请核对原图和采购清单，修正输入后重新运行。";}}
 function showDetail(){const d=selected,root=get("detail");root.replaceChildren();if(!d){root.append(node("p","此分类没有单据。","content"));return}
  const h=node("div",undefined,"detailhead"),t=node("div");t.append(node("h2",d.dn||d.file),node("small","采购单 "+(d.po||"待读取")+"　·　"+d.file));h.append(t,state(d.state));root.append(h);
  const body=node("div",undefined,"content"),columns=node("div",undefined,"columns"),left=node("section"),right=node("section");left.append(node("h3","原单与识别位置"));
- const stage=node("div",undefined,"paper-stage"),paper=node("div",undefined,"paper");if(d.image){const img=node("img");img.alt="送货单 "+d.file;img.src=d.image;const mark=node("div");mark.id="highlight";mark.hidden=true;paper.append(img,mark)}else paper.append(node("p","原图无法解码"));stage.append(paper);left.append(stage,node("p","点击商品编码可定位原单对应行。","imgcap"));
+ const stage=node("div",undefined,"paper-stage"),paper=node("div",undefined,"paper");if(d.image){const img=node("img");img.alt="送货单 "+d.file;img.src=d.image;const mark=node("div");mark.id="highlight";mark.hidden=true;paper.append(img,mark)}else paper.append(node("p","原图无法解码"));stage.append(paper);left.append(stage,node("p",d.columns?"点击列标题或实送数，可定位原图中的对应单元格。":"点击商品编码可定位原单对应行。","imgcap"));
+ if(d.columns){
+  const captions=node("div",undefined,"captions"),q=d.column_map?.qty;
+  captions.append(node("p",q?"实送数取自第 "+q+" 列「"+d.columns[q-1].label+"」":"原图表头"));
+  d.columns.forEach((col,i)=>{const b=node("button",(i+1)+" · "+(col.label||"未读清"),i+1===q?"picked":"");b.type="button";b.onclick=()=>locate(col.box,d);captions.append(b)});
+  left.append(captions);
+ }
  right.append(node("h3","处理结果"));const actions=node("div",undefined,"actions");
+ if(d.previous)actions.append(node("p","同一张照片的旧版结果为「"+names[d.previous.state]+"」"+(d.previous.reasons.length?"，原因包括"+d.previous.reasons.join("、"):"")+"。","old"));
  if(d.rescanned_from)actions.append(relatedPhoto("补拍已与原图的单号、商品、单位和原先清晰的数量核对。","查看原图",d.rescanned_from));
  if(d.state==="superseded")actions.append(relatedPhoto("原图留存备查。补拍图已补齐缺失数量，收货决定见补拍图。","查看补拍图",d.replaced_by));
  else if(d.state==="duplicate")actions.append(node("p","与 "+d.duplicate_of+" 的送货单一致，本张已排除。","clear"));
  else if(!d.issues.length)actions.append(node("p","已核对单号、编码、单位及数量，列入入库草稿。","clear"));
  for(const i of d.issues){const a=node("div",undefined,"issue");a.append(node("b",(d.state==="superseded"?"原图记录 · ":"")+i.label+(i.sku?" · "+i.sku:"")+(i.row?" · 第 "+i.row+" 行":"")));if(d.state!=="superseded")a.append(node("span",advice(i)));actions.append(a)}
  right.append(actions);const tab=node("table"),th=node("tr");["商品编码","采购","实送","单位"].forEach(s=>th.append(node("th",s)));tab.append(th);
- for(const l of d.items){const row=node("tr"),code=node("td"),ref=d.reference[l.sku]||{},btn=node("button",l.sku||"未知");btn.type="button";btn.onclick=()=>locate(l.box,d);code.append(btn,node("small",ref.name||""));row.append(code,node("td",ref.qty??"—","num"),node("td",l.qty??"待确认","num"),node("td",l.unit||"待确认"));tab.append(row)}
+ for(const l of d.items){const row=node("tr"),code=node("td"),ref=d.reference[l.sku]||{},btn=node("button",l.sku||"未知");btn.type="button";btn.onclick=()=>locate(l.box,d);code.append(btn,node("small",ref.name||""));
+  const qty=node("td",undefined,"num");if(l.quantity_box){const q=node("button",l.qty??"待确认");q.type="button";q.setAttribute("aria-label","定位第 "+l.row+" 行的实送数 "+(l.qty??"待确认"));q.onclick=()=>locate(l.quantity_box,d);qty.append(q)}else qty.textContent=l.qty??"待确认";
+  row.append(code,node("td",ref.qty??"—","num"),qty,node("td",l.unit||"待确认"));tab.append(row)}
  right.append(tab);columns.append(left,right);body.append(columns);
- const det=node("details");det.append(node("summary","查看本地模型原始输出和耗时"));const list=node("ol",undefined,"steps");for(const t of d.trace){const li=node("li");li.append(node("b",steps[t.step]||t.step),node("small",(t.row?"第 "+t.row+" 行　":"")+(t.seconds!=null?t.seconds.toFixed(2)+" 秒":"")),node("pre",t.raw||t.reason||""));list.append(li)}det.append(list,node("p","原图 SHA-256　"+d.sha256,"hash"));body.append(det);root.append(body);const issueRow=d.issues.find(i=>i.row);locate(d.items.find(l=>l.row===issueRow?.row)?.box,d);}
+ const det=node("details");det.append(node("summary","查看本地模型原始输出和耗时"));const list=node("ol",undefined,"steps");for(const t of d.trace){const li=node("li");li.append(node("b",steps[t.step]||t.step),node("small",(t.row?"第 "+t.row+" 行　":t.column?"第 "+t.column+" 列　":"")+(t.seconds!=null?t.seconds.toFixed(2)+" 秒":"")),node("pre",t.raw||t.reason||""));list.append(li)}det.append(list,node("p","原图 SHA-256　"+d.sha256,"hash"));body.append(det);root.append(body);const issueRow=d.issues.find(i=>i.row),line=d.items.find(l=>l.row===issueRow?.row);locate(["short","over","unreadable"].includes(issueRow?.kind)?(line?.quantity_box||line?.box):line?.box,d);}
 get("filter").onchange=showList;get("foot").textContent=run.model+"　·　"+run.model_calls+" 次本机识别　·　批次用时 "+run.seconds+" 秒　·　"+new Date(run.at).toLocaleString("zh-CN");
 get("dl").onclick=()=>{const rows=[["采购单号","送货单号","商品编码","单位","核对数量","证据文件"]];for(const d of docs.filter(d=>d.state==="pass"))for(const l of d.items)rows.push([d.po,d.dn,l.sku,l.unit,l.qty,d.file]);
  const escape=v=>{let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};

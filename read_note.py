@@ -11,6 +11,21 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 from PIL import Image, ImageOps, ImageStat
 
 
+SKU_HEADERS = {"商品编码", "商品编号", "商品货号", "物料编码", "物料编号", "物料代码",
+               "产品编码", "产品编号", "货品编码", "货号", "料号", "SKU"}
+UNIT_HEADERS = {"单位", "计量单位", "送货单位"}
+DELIVERY_HEADERS = {"实送数量", "实送数", "送货数量", "本次送货数量", "交货数量",
+                    "本次交货数量", "交付数量", "实交数量", "实发数量", "发货数量",
+                    "本次发货数量", "发货数"}
+# An unqualified 数量 can stand for delivery quantity only when every other
+# caption has a known, non-competing meaning. An unfamiliar count stays in review.
+GENERIC_QTY_CONTEXT = SKU_HEADERS | UNIT_HEADERS | {
+    "数量", "物料名称", "商品名称", "货品名称", "品名", "名称", "规格", "规格型号",
+    "商品名称/规格", "名称/规格", "序号", "订单行号", "批号", "批次", "备注",
+    "单价", "金额", "含税单价", "含税金额",
+}
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -49,44 +64,43 @@ class LocalOCR:
         return value if choice.get("finish_reason") == "stop" else ""
 
 
-def groups(indices):
+def groups(indices, max_thickness=None):
     runs = []
     for x in indices:
         if not runs or x > runs[-1][-1] + 1:
             runs.append([])
         runs[-1].append(x)
-    return [round(sum(run) / len(run)) for run in runs]
+    return [round(sum(run) / len(run)) for run in runs if max_thickness is None or len(run) <= max_thickness]
 
 
 def ruled_grid(image):
-    """Find four columns and regularly spaced ruled rows from the pixels alone."""
+    """Locate a single ruled table, including thin gray rules and wrapped line items."""
     gray = image.convert("L")
     scale = min(1.0, 700 / max(gray.size))
     gray = gray.resize((max(1, round(gray.width * scale)), max(1, round(gray.height * scale))))
-    bw = gray.point(lambda val: 0 if val < 152 else 255)
-    width, height = bw.size
-    pixels = bw.tobytes()
-    bands = groups(y for y in range(height)
-                   if pixels[y*width:(y+1)*width].count(0) > 0.54 * width)
-    # Never infer the row count from the order: missing merchandise must remain visible.
-    for start in range(len(bands) - 2):
-        selected = bands[start:start+2]
-        spacing = selected[1] - selected[0]
-        if spacing < 10:
+    width, height = gray.size
+    best = None
+    thickness = max(4, round(min(width, height) * 0.012))
+    for cutoff in (152, 205):
+        pixels = gray.point(lambda val: 0 if val < cutoff else 255).tobytes()
+        bands = groups((y for y in range(height)
+                        if pixels[y*width:(y+1)*width].count(0) > 0.54*width), thickness)
+        if len(bands) < 3 or min(b - a for a, b in zip(bands, bands[1:])) < 7:
             continue
-        for boundary in bands[start+2:]:
-            if not spacing * 0.6 <= boundary - selected[-1] <= spacing * 1.55:
-                break
-            selected.append(boundary)
-        # A cropped prefix of a taller table could hide an extra item. Require all
-        # detected full-width rules to belong to this single table.
-        if len(selected) < 3 or selected != bands:
+        top, bottom = bands[0], bands[-1]
+        cols = groups((x for x in range(width)
+                       if pixels[top*width+x:(bottom+1)*width+x:width].count(0) > 0.80*(bottom-top)), thickness)
+        if len(cols) < 4 or min(b - a for a, b in zip(cols, cols[1:])) < 7:
             continue
-        top, bottom = selected[0], selected[-1]
-        cols = groups(x for x in range(width)
-                      if pixels[top*width+x:(bottom+1)*width+x:width].count(0) > 0.80 * (bottom-top))
-        if len(cols) == 5:
-            return ([round(x / scale) for x in cols], [round(y / scale) for y in selected])
+        # A footer underline is not a data row. Require the column rules to cross
+        # every row interval; keep all intervals, including unusually tall ones.
+        continuous = all(max(pixels[a*width+i:(b+1)*width+i:width].count(0)
+                             for i in range(max(0, x-1), min(width, x+2))) >= 0.70*(b-a)
+                         for a, b in zip(bands, bands[1:]) for x in cols)
+        if continuous and (best is None or (len(bands), len(cols)) > (len(best[1]), len(best[0]))):
+            best = cols, bands
+    if best is not None:
+        return tuple([round(v / scale) for v in edges] for edges in best)
     return None
 
 
@@ -110,7 +124,7 @@ def normalized(value):
 def code_value(raw, prefix=None):
     value = normalized(raw).upper()
     value = re.sub(r"\s*[-‐‑–]\s*", "-", value)
-    pattern = rf"{prefix}-[A-Z0-9]+(?:-[A-Z0-9]+)*" if prefix else r"[A-Z0-9]+(?:-[A-Z0-9]+)+"
+    pattern = rf"{prefix}-[A-Z0-9]+(?:-[A-Z0-9]+)*" if prefix else r"[A-Z0-9]+(?:-[A-Z0-9]+)*"
     return value if re.fullmatch(pattern, value) else None
 
 
@@ -156,19 +170,79 @@ def join_rows(header, row):
     return result
 
 
-def read_items(ocr, view, grid, trace):
+def inner_cell(view, left, top, right, bottom):
+    dx, dy = min(5, (right-left)//8), min(5, (bottom-top)//8)
+    return view.crop((left+dx, top+dy, right-dx, bottom-dy)).convert("L")
+
+
+def has_contrast(cell):
+    dark, light = cell.getextrema()
+    return light - dark >= 30
+
+
+def read_captions(ocr, view, grid, trace):
+    columns, bounds = grid
+    top, bottom = bounds[:2]
+    headers = []
+    for position, (left, right) in enumerate(zip(columns, columns[1:]), 1):
+        cell = inner_cell(view, left, top, right, bottom)
+        caption = ""
+        if has_contrast(cell):
+            if cell.height < 32:
+                factor = min(4, max(2, round(48/cell.height)))
+                cell = ImageOps.expand(cell.resize((cell.width*factor, cell.height*factor),
+                                                   Image.Resampling.LANCZOS), border=4, fill="white")
+            raw = ocr.read(cell, "Text Recognition:", "read_column", trace)
+            caption = re.sub(r"\s+", "", normalized(raw)).upper()
+        else:
+            trace.append({"step": "read_column", "reason": "no discernible ink in column caption"})
+        trace[-1]["column"] = position
+        headers.append({"label": caption, "box": [left, top, right, bottom]})
+    return headers
+
+
+def resolve_columns(labels):
+    """Return one-based positions only when all three business fields are unambiguous."""
+    if any(label in ("", "###") for label in labels):
+        return None
+    choices = {role: [i for i, label in enumerate(labels, 1) if label in accepted]
+               for role, accepted in (("sku", SKU_HEADERS), ("unit", UNIT_HEADERS), ("qty", DELIVERY_HEADERS))}
+    if not choices["qty"] and set(labels) <= GENERIC_QTY_CONTEXT:
+        choices["qty"] = [i for i, label in enumerate(labels, 1) if label == "数量"]
+    if any(len(matches) != 1 for matches in choices.values()):
+        return None
+    return {role: matches[0] for role, matches in choices.items()}
+
+
+def selected_cells(view, intervals, top, bottom):
+    cells = [view.crop((left, top, right + 1, bottom + 1)) for left, right in intervals]
+    strip = Image.new("RGB", (sum(cell.width for cell in cells), cells[0].height), "white")
+    offset = 0
+    for cell in cells:
+        strip.paste(cell, (offset, 0))
+        offset += cell.width
+    return strip
+
+
+def read_items(ocr, view, grid, headers, mapping, trace):
     columns, bounds = grid
     left, right = columns[0], columns[-1]
-    header = view.crop((left, bounds[0], right + 1, bounds[1] + 1))
+    positions = [mapping[role] - 1 for role in ("sku", "unit", "qty")]
+    intervals = [(columns[i], columns[i+1]) for i in positions]
+    keys = [headers[i]["label"] for i in positions]
+    header = selected_cells(view, intervals, bounds[0], bounds[1])
+    qty_left, qty_right = intervals[2]
     items = []
     for idx, (top, bottom) in enumerate(zip(bounds[1:-1], bounds[2:]), 1):
-        line = view.crop((left, top, right + 1, bottom + 1))
-        fields = key_fields(ocr, join_rows(header, line), ("商品编码", "单位", "实送数量"),
-                            "read_line", trace, idx)
-        sku = code_value(fields.get("商品编码"))
-        unit = normalized(fields.get("单位"))
-        quantity = qty_value(fields.get("实送数量"))
-        cell = view.crop((columns[-2]+5, top+5, right-5, bottom-5)).convert("L")
+        # Ordered quantities, box counts, prices and numeric remarks never enter the row prompt.
+        line = selected_cells(view, intervals, top, bottom)
+        fields = key_fields(ocr, join_rows(header, line), keys, "read_line", trace, idx)
+        sku_left, sku_right = intervals[0]
+        unit_left, unit_right = intervals[1]
+        sku = code_value(fields.get(keys[0])) if has_contrast(inner_cell(view, sku_left, top, sku_right, bottom)) else None
+        unit = normalized(fields.get(keys[1])) if has_contrast(inner_cell(view, unit_left, top, unit_right, bottom)) else None
+        quantity = qty_value(fields.get(keys[2]))
+        cell = inner_cell(view, qty_left, top, qty_right, bottom)
         histogram = cell.histogram()
         dark_fraction = sum(histogram[:110]) / (cell.width * cell.height)
         ink_present = (ImageStat.Stat(cell).median[0] >= 170 and 0.001 < dark_fraction < 0.4)
@@ -190,7 +264,8 @@ def read_items(ocr, view, grid, trace):
             verified = None
             trace.append({"step": "request_clear_photo", "row": idx, "reason": "quantity cell has insufficient contrast or ink"})
         items.append({"row": idx, "sku": sku, "unit": unit if unit not in ("", "###") else None,
-                      "qty": verified, "first_qty": quantity, "box": [left, top, right, bottom]})
+                      "qty": verified, "first_qty": quantity, "box": [left, top, right, bottom],
+                      "quantity_box": [qty_left, top, qty_right, bottom]})
     return items
 
 
@@ -219,7 +294,14 @@ def recognize(ocr, path):
         if not result["dn"] or not result["po"]:
             result["read_error"] = "header"
             return result
-        result["items"] = read_items(ocr, view, grid, result["trace"])
+        headers = read_captions(ocr, view, grid, result["trace"])
+        result["columns"] = headers
+        mapping = resolve_columns([h["label"] for h in headers])
+        result["column_map"] = mapping
+        if mapping is None:
+            result["read_error"] = "columns"
+            return result
+        result["items"] = read_items(ocr, view, grid, headers, mapping, result["trace"])
     except (OSError, ValueError, KeyError, IndexError, URLError) as exc:
         result["read_error"] = "service" if isinstance(exc, (URLError, TimeoutError, ConnectionError)) else "input"
         result["trace"].append({"step": "read_failed", "reason": type(exc).__name__})

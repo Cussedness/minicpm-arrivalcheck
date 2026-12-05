@@ -21,6 +21,10 @@ def score(audit, expected, orders, ledger):
             "header_ok": (doc["dn"], doc["po"]) == (label["dn"], label["po"]),
             "lines_ok": [{key: r[key] for key in ("sku", "unit", "qty")} for r in doc["items"]] == label["visible_lines"],
         })
+        if "column_map" in label:
+            actual = doc.get("column_map")
+            details[-1].update(expected_column_map=label["column_map"], actual_column_map=actual,
+                               columns_ok="column_map" in doc and actual == label["column_map"])
     # A deliberately simple baseline: reads each line once and matches quantities to the PO.
     # It has no second view, version check, unit check or missing-line check.
     baseline = {}
@@ -32,7 +36,7 @@ def score(audit, expected, orders, ledger):
                            for name, label in expected.items() if label["state"] == "pass"
                            for row in label["visible_lines"])
     actual_rows = sorted((r["证据文件"], r["采购单号"], r["送货单号"], r["商品编码"], r["单位"], int(r["核对数量"])) for r in ledger)
-    return {
+    result = {
         "documents": len(details), "correct_decisions": sum(d["decision_ok"] for d in details),
         "correct_issue_sets": sum(d["issues_ok"] for d in details),
         "correct_header_pairs": sum(d["header_ok"] for d in details),
@@ -44,6 +48,12 @@ def score(audit, expected, orders, ledger):
         "model_calls": audit["run"]["model_calls"], "seconds": audit["run"]["seconds"],
         "cases": details,
     }
+    if any("columns_ok" in case for case in details):
+        result["correct_column_maps"] = sum(case.get("columns_ok", False) for case in details)
+        readable = [case for case in details if case.get("expected_column_map")]
+        result["documents_with_identifiable_columns"] = len(readable)
+        result["all_lines_correct_on_identifiable_documents"] = sum(case["lines_ok"] for case in readable)
+    return result
 
 
 if __name__ == "__main__":

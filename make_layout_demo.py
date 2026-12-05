@@ -1,6 +1,8 @@
 """Draw fictional receiving notes with predeclared decisions and table-column positions."""
+import argparse
 import json
 from pathlib import Path
+import shutil
 
 from PIL import Image, ImageDraw
 
@@ -109,5 +111,29 @@ def main():
     print(f"{len(expected)} fictional notes in {DEST / 'photos'}")
 
 
+def write_shared_inputs(dest):
+    """Create the same input subset accepted by the previous CLI's purchase-order schema."""
+    expected = json.loads((DEST / "expected.json").read_text(encoding="utf-8"))
+    orders = json.loads((DEST / "orders.json").read_text(encoding="utf-8"))
+    labels = {name: case for name, case in expected.items()
+              if all("-" in line["sku"] for line in orders[case["po"]])}
+    if dest.exists():
+        raise ValueError("Use an unused directory for the shared comparison inputs.")
+    photos = dest / "photos"
+    photos.mkdir(parents=True)
+    for name in labels:
+        shutil.copyfile(DEST / "photos" / name, photos / name)
+    subset_orders = {case["po"]: orders[case["po"]] for case in labels.values()}
+    for filename, data in (("expected.json", labels), ("orders.json", subset_orders)):
+        (dest / filename).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{len(labels)} shared inputs in {dest}")
+
+
 if __name__ == "__main__":
-    main()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--shared-inputs", type=Path, help="copy the legacy-compatible cases into a new directory")
+    args = cli.parse_args()
+    if args.shared_inputs:
+        write_shared_inputs(args.shared_inputs)
+    else:
+        main()

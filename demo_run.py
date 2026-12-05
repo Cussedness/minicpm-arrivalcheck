@@ -36,7 +36,7 @@ def server_args(port, cpu):
             "--ctx-size", "8192", "--parallel", "1", "--jinja", "--reasoning", "off", *hardware]
 
 
-def demo(port, cpu):
+def demo(port, cpu, suite="original"):
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     out = ROOT / "runs" / stamp
     out.parent.mkdir(exist_ok=True)
@@ -65,9 +65,15 @@ def demo(port, cpu):
                     time.sleep(1)
             else:
                 raise RuntimeError(f"Model startup timed out. Inspect {logfile.name}.")
-        subprocess.run([sys.executable, str(ROOT / "receive.py"), "--photos", str(ROOT / "demo/photos"),
-                        "--orders", str(ROOT / "demo/orders.json"), "--out", str(out), "--port", str(port)], check=True)
-        subprocess.run([sys.executable, str(ROOT / "evaluate.py"), str(out)], check=True)
+        fixtures = ROOT / "demo" if suite == "original" else ROOT / "demo" / suite
+        command = [sys.executable, str(ROOT / "receive.py"), "--photos", str(fixtures/"photos"),
+                   "--orders", str(fixtures/"orders.json"), "--out", str(out), "--port", str(port)]
+        if suite == "rescans":
+            for old, new in (("07.png", "07-retake.jpg"), ("short-original.png", "short-retake.jpg"),
+                             ("changed-original.png", "changed-retake.jpg")):
+                command.extend(("--rescan", old, new))
+        subprocess.run(command, check=True)
+        subprocess.run([sys.executable, str(ROOT / "evaluate.py"), str(out), "--fixtures", str(fixtures)], check=True)
         print(f"Open {out / 'report.html'}")
     finally:
         if proc is not None and proc.poll() is None:
@@ -83,5 +89,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--port", type=int, default=18499)
     cli.add_argument("--cpu", action="store_true")
+    cli.add_argument("--suite", choices=("original","layouts","rescans"), default="original")
     args = cli.parse_args()
-    demo(args.port, args.cpu)
+    demo(args.port, args.cpu, args.suite)
