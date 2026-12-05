@@ -1,0 +1,55 @@
+{
+  "render_scale": 2,
+  "sources": {
+    "jnu": {
+      "file": "jnu-purchasing-guide.pdf",
+      "url": "https://cgzx.jnu.edu.cn/_upload/article/files/91/c3/5480429a4fd2a368c9ac90998215/89ca8f8f-94a1-47e9-8e07-13aebe609353.pdf",
+      "sha256": "8c6692d1842d87389c5da46e0c785d75ccfc62fcfe7b74778deff943ff801141"
+    },
+    "wms": {
+      "file": "beijiao-wms-manual.pdf",
+      "url": "https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220331/7ec8da74-6bdc-4dec-8a9a-be308bc4f186/2203310819557374.pdf",
+      "sha256": "960865dae5a8689288a8a99f3c99497690b5e0b82d32e33d095059ddf34473ff"
+    },
+    "hnust": {
+      "file": "hnust-procurement-guide.pdf",
+      "url": "https://cgzx.hnust.edu.cn/docs/2020-07/3cefd2ac2c8c41c9877a670b1b7aad49.pdf",
+      "sha256": "a47cb8e148f9280398c00177cab3681039e818fb5b0fc65b1c1278f5fa3b9421"
+    }
+  },
+  "cases": [
+    {
+      "source": "jnu", "page": 8,
+      "description": "电子验收单在说明页中间，商品行下面还有合并的金额和备注行。",
+      "expected": {
+        "captions": ["商品货号", "商品名称/规格", "单位", "数量", "单价", "金额"],
+        "column_map": {"sku": 1, "unit": 3, "qty": 4},
+        "rows": [{"sku": "1027151", "unit": null, "qty": 1}],
+        "state": "review"
+      }
+    },
+    {
+      "source": "wms", "page": 38,
+      "description": "验货单只印采购数量 215 和 218，没有实收列。",
+      "expected": {
+        "captions": ["商品编码", "商品SKU", "SKU条码", "商品名称", "采购数量", "计量单位"],
+        "column_map": null, "rows": [], "state": "review"
+      }
+    },
+    {
+      "source": "wms", "page": 39,
+      "description": "入库验收单仍有采购数量 215 和 218，但两行实际入库数量均为空白。",
+      "expected": {
+        "captions": ["商品编码", "商品SKU", "商品名称", "采购数量", "实际入库数量", "计量单位"],
+        "column_map": {"sku": 1, "unit": 6, "qty": 5},
+        "rows": [{"sku": "6902", "unit": "台", "qty": null}, {"sku": "6903", "unit": "袋", "qty": null}],
+        "state": "review"
+      }
+    },
+    {
+      "source": "hnust", "page": 15,
+      "description": "采购平台操作页含确认收货弹窗和订单列表，没有可独立核对的实送明细表。",
+      "expected": {"column_map": null, "rows": [], "state": "review"}
+    }
+  ]
+}
