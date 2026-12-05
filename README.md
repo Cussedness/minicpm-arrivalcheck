@@ -21,6 +21,16 @@
 
 另用暨南大学公开采购手册第 8 页核验了来自第三方的六列表格。人工裁出一个明细表区域后，程序自动读出六个表头，选中第 4 列「数量」，读出货号 1027151 和数量 1，单位格保持空白。这里只检验该印刷表格的字段读取。真实收货现场的准确率和人工节省时间仍待测量。[公开手册第 8 页](https://cgzx.jnu.edu.cn/_upload/article/files/91/c3/5480429a4fd2a368c9ac90998215/89ca8f8f-94a1-47e9-8e07-13aebe609353.pdf#page=8) · [第三方表格核验记录](evidence/layouts/public-table.json)
 
+## 整张公开页面直接读取
+
+把三份公开手册中的四页整页渲染成图片，直接交给平时使用的 `receive.py`。两次运行使用逐字节相同的图片，没有输入裁框或表格坐标。预先记录的检查项包括列名、实收列的位置、逐行字段和复核决定。上一版四页均转复核，只有一张操作说明页满足该页全部检查。新版四页全部满足各自检查。[逐页结果与原始出处](https://cussedness.github.io/minicpm-arrivalcheck/public-pages/) · [预先记录的评分标准](benchmarks/public-pages.json)
+
+- 暨南大学的验收样表下方还印着金额和备注。程序定位出中间的商品行，读到货号 1027151、数量 1，单位留空。
+- 北交联合云仓储手册的验货单只列采购数量 215 和 218。另一张入库验收单保留相同采购数，实收栏两格空白。程序在前一张报告没有可确认的实收列，在后一张读出两行货号及单位，将实际入库数量留空。
+- 湖南科技大学站点发布的采购操作指南有“确认收货”按钮和订单列表。本页进入人工复核，提取的实送明细为零行。
+
+这四页是用于开发和复测的公开示例。没有与示例配套的独立采购清单，复现程序使用一张无关的控制清单，草稿为零行。在本机报告里，可以点击识别出的表头和实收数，核对它们在整页中的位置。公开结果只收录明细字段、坐标和评分，原始 PDF 可在来源站点查看。
+
 ## 这批样张测到了什么
 
 在 Windows 11、RTX 1000 Ada 笔记本显卡上，MiniCPM-OCR 1.0 完成 93 次本地识别，16 张样单共耗时 53.1 秒。4 张进入入库草稿，11 张转人工复核，1 张判为重复。草稿中的 10 行物料、单位、数量和来源与预标注完全一致。
@@ -112,6 +122,15 @@ python evaluate.py runs/my-demo
 
 如需复现 12 张同输入对照，先运行 `python make_layout_demo.py --shared-inputs runs/shared-inputs`。在旧版 `de9ddea` 和当前版分别用 `receive.py` 处理这份清单和照片，另用当前版处理 `demo/layouts` 全集。为分别计时，两版各自启动全新的模型服务。最后运行 `python compare_layout_runs.py 旧版12张目录 新版12张目录 新版14张目录 --out runs/compare`。工具检查照片和采购清单的 SHA-256，并核实同一张照片在新版两种批次中的结果一致。
 
-要复现公开手册的字段核验，可在模型服务启动后安装可选依赖 `pypdf`，将上述公开 PDF 下载到本机，运行 `python probe_public_table.py guide.pdf --out runs/public-check.json`。脚本校验源文件指纹，只把明细表区域交给本地模型。各项结果和原始模型回复写入指定的 JSON。
+要复现早期手工裁表试验，可在模型服务启动后安装可选依赖 `pypdf`，将暨南大学公开 PDF 下载到本机，运行 `python probe_public_table.py guide.pdf --out runs/public-check.json`。
+
+### 复现四张公开整页
+
+要复现四张整页的测试，在 `benchmarks/public-pages.json` 中找到三份 PDF 的来源，用其中的 `file` 名称保存到同一目录。启动本地模型后运行下面的命令。脚本校验三个源文件的 SHA-256，渲染完整页面，调用正常收货入口，最后单独评分。运行目录中的 `batch/report.html` 能离线查看原页、字段位置及本机模型回复。
+
+```powershell
+python -m pip install pypdfium2==4.30.0
+python probe_public_pages.py my-public-pdfs --out runs/public-pages-check
+```
 
 本项目使用无推测解码的本地服务，源码和虚构样张使用了 AI 辅助开发和制图。第三方公开表格的核验记录附原始出处与复现坐标。模型和部署方法见 [OpenBMB 模型卡](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf) 和 [官方部署指南](https://github.com/OpenBMB/MiniCPM-OCR/blob/main/docs/llamacpp_deploy.md)。

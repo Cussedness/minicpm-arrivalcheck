@@ -1,0 +1,291 @@
+{
+  "reader_commit": "9d87f6d451a39ca767e363c8fd938176396d84b2",
+  "reference_commit": "19d461547f63ff151e371c9a3032177b9d7ca98e",
+  "model": "MiniCPM-OCR 1.0 · Q8_0",
+  "backend": "llama.cpp / local loopback",
+  "completed_at": "2026-12-05T01:54:02+00:00",
+  "batch_seconds": 26.766,
+  "model_calls": 53,
+  "draft_rows": 0,
+  "pages_meeting_all_checks": 4,
+  "sources": {
+    "jnu": {
+      "url": "https://cgzx.jnu.edu.cn/_upload/article/files/91/c3/5480429a4fd2a368c9ac90998215/89ca8f8f-94a1-47e9-8e07-13aebe609353.pdf",
+      "sha256": "8c6692d1842d87389c5da46e0c785d75ccfc62fcfe7b74778deff943ff801141"
+    },
+    "wms": {
+      "url": "https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220331/7ec8da74-6bdc-4dec-8a9a-be308bc4f186/2203310819557374.pdf",
+      "sha256": "960865dae5a8689288a8a99f3c99497690b5e0b82d32e33d095059ddf34473ff"
+    },
+    "hnust": {
+      "url": "https://cgzx.hnust.edu.cn/docs/2020-07/3cefd2ac2c8c41c9877a670b1b7aad49.pdf",
+      "sha256": "a47cb8e148f9280398c00177cab3681039e818fb5b0fc65b1c1278f5fa3b9421"
+    }
+  },
+  "cases": [
+    {
+      "source": "jnu",
+      "page": 8,
+      "photo_sha256": "a3302b00d5621440ce5906569cb56bf41205a08f072d9619112974872e97e193",
+      "captions": [
+        "商品货号",
+        "商品名称/规格",
+        "单位",
+        "数量",
+        "单价",
+        "金额"
+      ],
+      "heading_boxes": [
+        [
+          260,
+          656,
+          365,
+          674
+        ],
+        [
+          365,
+          656,
+          492,
+          674
+        ],
+        [
+          492,
+          656,
+          606,
+          674
+        ],
+        [
+          606,
+          656,
+          710,
+          674
+        ],
+        [
+          710,
+          656,
+          833,
+          674
+        ],
+        [
+          833,
+          656,
+          932,
+          674
+        ]
+      ],
+      "column_map": {
+        "sku": 1,
+        "unit": 3,
+        "qty": 4
+      },
+      "rows": [
+        {
+          "sku": "1027151",
+          "unit": null,
+          "qty": 1
+        }
+      ],
+      "quantity_boxes": [
+        [
+          606,
+          674,
+          710,
+          804
+        ]
+      ],
+      "state": "review",
+      "reason": "embedded",
+      "model_calls": 8,
+      "checks": {
+        "column_map": true,
+        "rows": true,
+        "routing": true,
+        "captions": true
+      }
+    },
+    {
+      "source": "wms",
+      "page": 38,
+      "photo_sha256": "a647d30ba9408fbc461cb956f9c1d9e2af1ef80eed3ec9b2acfabd2af2ab4074",
+      "captions": [
+        "商品编码",
+        "商品SKU",
+        "SKU条码",
+        "商品名称",
+        "采购数量",
+        "计量单位"
+      ],
+      "heading_boxes": [
+        [
+          296,
+          1284,
+          370,
+          1308
+        ],
+        [
+          370,
+          1284,
+          445,
+          1308
+        ],
+        [
+          445,
+          1284,
+          541,
+          1308
+        ],
+        [
+          541,
+          1284,
+          758,
+          1308
+        ],
+        [
+          758,
+          1284,
+          831,
+          1308
+        ],
+        [
+          831,
+          1284,
+          909,
+          1308
+        ]
+      ],
+      "column_map": null,
+      "rows": [],
+      "quantity_boxes": [],
+      "state": "review",
+      "reason": "columns",
+      "model_calls": 20,
+      "checks": {
+        "column_map": true,
+        "rows": true,
+        "routing": true,
+        "captions": true
+      }
+    },
+    {
+      "source": "wms",
+      "page": 39,
+      "photo_sha256": "c43f4cf6ef36f8f6924412b2d205e3a7084d12697f1a0ce0e25565c14549b02f",
+      "captions": [
+        "商品编码",
+        "商品SKU",
+        "商品名称",
+        "采购数量",
+        "实际入库数量",
+        "计量单位"
+      ],
+      "heading_boxes": [
+        [
+          336,
+          822,
+          399,
+          842
+        ],
+        [
+          399,
+          822,
+          463,
+          842
+        ],
+        [
+          463,
+          822,
+          649,
+          842
+        ],
+        [
+          649,
+          822,
+          713,
+          842
+        ],
+        [
+          713,
+          822,
+          800,
+          842
+        ],
+        [
+          800,
+          822,
+          863,
+          842
+        ]
+      ],
+      "column_map": {
+        "sku": 1,
+        "unit": 6,
+        "qty": 5
+      },
+      "rows": [
+        {
+          "sku": "6902",
+          "unit": "台",
+          "qty": null
+        },
+        {
+          "sku": "6903",
+          "unit": "袋",
+          "qty": null
+        }
+      ],
+      "quantity_boxes": [
+        [
+          713,
+          842,
+          800,
+          862
+        ],
+        [
+          713,
+          862,
+          800,
+          882
+        ]
+      ],
+      "state": "review",
+      "reason": "embedded",
+      "model_calls": 22,
+      "checks": {
+        "column_map": true,
+        "rows": true,
+        "routing": true,
+        "captions": true
+      }
+    },
+    {
+      "source": "hnust",
+      "page": 15,
+      "photo_sha256": "03d5a428de7e29704fe6c7246f936fec5826f27ea3b235024a18b36dd8705c21",
+      "captions": [],
+      "heading_boxes": [],
+      "column_map": null,
+      "rows": [],
+      "quantity_boxes": [],
+      "state": "review",
+      "reason": "layout",
+      "model_calls": 3,
+      "checks": {
+        "column_map": true,
+        "rows": true,
+        "routing": true
+      }
+    }
+  ],
+  "render": {
+    "scale": 2,
+    "pypdfium2": "4.30.0",
+    "pdfium": "6462",
+    "crop": null
+  },
+  "repeat": {
+    "identical_page_outputs": true,
+    "matched_pages": 4,
+    "model_calls": 53,
+    "batch_seconds": 26.313
+  }
+}

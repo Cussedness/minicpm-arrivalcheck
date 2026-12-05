@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>到货对单助手 · 公开整页实测</title>
+  <style>
+    :root {color-scheme:light; font-family:"Microsoft YaHei",system-ui,sans-serif; color:#1a302b; background:#f5f7f3}
+    * {box-sizing:border-box}
+    body {margin:0; line-height:1.65}
+    main {width:min(900px,100%); margin:auto; padding:30px 24px 48px}
+    header {padding-bottom:18px; border-bottom:2px solid #aac2b5}
+    h1 {font-size:clamp(1.65rem,4vw,2.4rem); margin:12px 0 5px}
+    h2 {font-size:1.25rem; margin:25px 0 10px}
+    p {margin:7px 0}
+    a {color:#1b604a; text-underline-offset:.18em}
+    a:focus-visible, summary:focus-visible {outline:3px solid #ac690d; outline-offset:3px}
+    article {background:#fff; border:1px solid #c6d2ca; border-radius:8px; margin:10px 0; padding:14px 18px}
+    h3 {font-size:1.05rem; margin:0 0 5px}
+    summary {cursor:pointer; color:#185a47; margin:6px 0 2px; width:fit-content}
+    table {border-collapse:collapse; width:100%; margin:8px 0 12px; font-variant-numeric:tabular-nums}
+    th,td {text-align:left; padding:6px 8px; border-bottom:1px solid #d5dfd9}
+    th {background:#edf3ef}
+    .links {display:flex; gap:8px 18px; flex-wrap:wrap}
+    small {color:#43594e}
+    @media (max-width:540px) {main{padding:18px 14px 32px} article{padding:12px} th,td{padding:5px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <nav aria-label="作品导航"><a href="../">到货对单助手</a></nav>
+    <h1>公开手册整页实测</h1>
+    <p>把三份公开手册中的四张完整页面送入本机。程序自行定位商品表格，用 MiniCPM 识别列名并核对数量。</p>
+    <p><strong>新版 4 / 4 页满足预先记录的全部检查。</strong> 旧版为 1 / 4，两版都将四页转入复核。检查涵盖列名、实收列的位置、可见字段、空白字段和处理决定。</p>
+  </header>
+
+  <section aria-labelledby="observations">
+    <h2 id="observations">逐页核对</h2>
+    <article>
+      <h3>暨南大学采购指引 · 第 8 页</h3>
+      <p>电子验收样表后面接着优惠、金额和备注行。程序定位商品表，读出货号 1027151、数量 1，单位保留空白。</p>
+      <details><summary>查看模型读出的六个列名</summary>
+        <p>商品货号、商品名称/规格、单位、数量、单价、金额。数量取自第 4 列，随后用数字格原图单独复读。</p>
+      </details>
+      <a href="https://cgzx.jnu.edu.cn/_upload/article/files/91/c3/5480429a4fd2a368c9ac90998215/89ca8f8f-94a1-47e9-8e07-13aebe609353.pdf#page=8">打开采购指引第 8 页</a>
+    </article>
+    <article>
+      <h3>北交联合云仓储手册 · 第 38 页</h3>
+      <p>验货单印着两个采购数量，215 和 218。程序读出六个表头，找不到实收列，将整张交给人工核实。</p>
+      <details><summary>查看模型读出的六个列名</summary>
+        <p>商品编码、商品SKU、SKU条码、商品名称、采购数量、计量单位。</p>
+      </details>
+      <a href="https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220331/7ec8da74-6bdc-4dec-8a9a-be308bc4f186/2203310819557374.pdf#page=38">打开云仓储手册第 38 页</a>
+    </article>
+    <article>
+      <h3>北交联合云仓储手册 · 第 39 页</h3>
+      <p>相同货号到了入库验收单上，多了一列“实际入库数量”。程序找到了第 5 列，保留两个空白，读出了两行货号和单位。</p>
+      <details><summary>查看两行识别结果</summary>
+        <table>
+          <thead><tr><th scope="col">商品编码</th><th scope="col">原单采购数</th><th scope="col">识别的实际入库数</th><th scope="col">计量单位</th></tr></thead>
+          <tbody><tr><td>6902</td><td>215</td><td>空白</td><td>台</td></tr><tr><td>6903</td><td>218</td><td>空白</td><td>袋</td></tr></tbody>
+        </table>
+      </details>
+      <a href="https://mkp-res.hc-cdn.com/marketplace/public/app/attachment/20220331/7ec8da74-6bdc-4dec-8a9a-be308bc4f186/2203310819557374.pdf#page=39">打开云仓储手册第 39 页</a>
+    </article>
+    <article>
+      <h3>湖南科技大学站点发布的采购操作指南 · 第 15 页</h3>
+      <p>页面由“确认收货”弹窗和订单列表组成。程序将本页交给人工核实，提取的实送明细为零行。</p>
+      <a href="https://cgzx.hnust.edu.cn/docs/2020-07/3cefd2ac2c8c41c9877a670b1b7aad49.pdf#page=15">打开采购操作指南第 15 页</a>
+    </article>
+  </section>
+
+  <section aria-labelledby="reproduce">
+    <h2 id="reproduce">复现实测</h2>
+    <p>两版输入的四张 PNG 具有相同的 SHA-256。旧版在定位明细表前就停止了读取，整批用时 6.3 秒，模型调用为 0 次。新版整批用时 26.8 秒，进行了 53 次本地识别。计时从收货程序开始读取图片，到完成整批判断为止。另一次独立启动的同版实测用时 26.3 秒，逐页读数与坐标相同。</p>
+    <p>开发中的首次整页试跑仍只有 1 页满足所有检查。暨南大学表格大空格角落里的数字 1 漏读，云仓储的小字号“商品编码”标题读成了“商品信息”。调整后，程序会单独放大稀疏数字，并用原像素和放大的字迹分别复读未识别的小号标题。<a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/public-pages/development.json">查看中间试跑记录</a></p>
+    <p>开发过程中使用了这四页。样表没有配套的独立采购清单，测试使用一张无关的控制清单，两版都生成 0 行入库草稿。现场收货准确率及人工节省时间仍待测量。</p>
+    <p>同一版本也重跑了 16 张原始样单、14 张多版式样单和 6 张补拍测试图。36 张图的处理决定都与标注一致，应复核或去重却进入草稿的单据为 0 张。<a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/public-pages/regression.json">三组复测评分</a></p>
+    <p class="links">
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/benchmarks/public-pages.json">预先记录的评分标准</a>
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/public-pages/baseline.json">旧版逐页得分</a>
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck/blob/main/evidence/public-pages/current.json">新版逐页读数与坐标</a>
+      <a href="https://github.com/Cussedness/minicpm-arrivalcheck#复现四张公开整页">运行方法</a>
+    </p>
+  </section>
+</main>
+</body>
+</html>
