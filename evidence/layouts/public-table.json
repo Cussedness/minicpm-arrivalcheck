@@ -1,0 +1,172 @@
+{
+  "source_url": "https://cgzx.jnu.edu.cn/_upload/article/files/91/c3/5480429a4fd2a368c9ac90998215/89ca8f8f-94a1-47e9-8e07-13aebe609353.pdf",
+  "pdf_sha256": "8c6692d1842d87389c5da46e0c785d75ccfc62fcfe7b74778deff943ff801141",
+  "page": 8,
+  "native_image_size": [
+    796,
+    580
+  ],
+  "manually_selected_table_rect": [
+    73,
+    179,
+    724,
+    329
+  ],
+  "scope": "Manually located public sample table; column and row extraction only.",
+  "reference": {
+    "labels": [
+      "商品货号",
+      "商品名称/规格",
+      "单位",
+      "数量",
+      "单价",
+      "金额"
+    ],
+    "rows": [
+      {
+        "sku": "1027151",
+        "unit": null,
+        "qty": 1
+      }
+    ],
+    "column_map": {
+      "sku": 1,
+      "unit": 3,
+      "qty": 4
+    }
+  },
+  "observed": {
+    "labels": [
+      "商品货号",
+      "商品名称/规格",
+      "单位",
+      "数量",
+      "单价",
+      "金额"
+    ],
+    "rows": [
+      {
+        "sku": "1027151",
+        "unit": null,
+        "qty": 1
+      }
+    ],
+    "column_map": {
+      "sku": 1,
+      "unit": 3,
+      "qty": 4
+    }
+  },
+  "checks": {
+    "captions": true,
+    "column_map": true,
+    "visible_fields_and_blank_unit": true
+  },
+  "model": "MiniCPM-OCR 1.0 Q8_0",
+  "model_calls": 8,
+  "seconds": 3.735,
+  "trace": [
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "商品货号",
+      "seconds": 0.443,
+      "view": [
+        368,
+        60
+      ],
+      "stop": "stop",
+      "column": 1
+    },
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "商品名称/规格",
+      "seconds": 0.488,
+      "view": [
+        452,
+        60
+      ],
+      "stop": "stop",
+      "column": 2
+    },
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "单位",
+      "seconds": 0.408,
+      "view": [
+        408,
+        60
+      ],
+      "stop": "stop",
+      "column": 3
+    },
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "数量",
+      "seconds": 0.386,
+      "view": [
+        368,
+        60
+      ],
+      "stop": "stop",
+      "column": 4
+    },
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "单价",
+      "seconds": 0.446,
+      "view": [
+        436,
+        60
+      ],
+      "stop": "stop",
+      "column": 5
+    },
+    {
+      "step": "read_column",
+      "row": null,
+      "prompt": "Text Recognition:",
+      "raw": "金额",
+      "seconds": 0.463,
+      "view": [
+        344,
+        60
+      ],
+      "stop": "stop",
+      "column": 6
+    },
+    {
+      "step": "read_line",
+      "row": 1,
+      "prompt": "Extract the \"商品货号\", \"单位\", \"数量\". Format the output as a JSON object with keys: \"商品货号\", \"单位\", \"数量\". If an item is not in the image, use \"###\".",
+      "raw": "{\n    \"商品货号\": \"1027151\",\n    \"单位\": \"###\",\n    \"数量\": \"1\"\n}",
+      "seconds": 0.696,
+      "view": [
+        313,
+        143
+      ],
+      "stop": "stop"
+    },
+    {
+      "step": "verify_qty",
+      "row": 1,
+      "prompt": "Text Recognition:",
+      "raw": "1",
+      "seconds": 0.398,
+      "view": [
+        114,
+        138
+      ],
+      "stop": "stop"
+    }
+  ]
+}

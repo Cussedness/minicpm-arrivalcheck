@@ -1,0 +1,11 @@
+﻿采购单号,送货单号,商品编码,单位,核对数量,证据文件
+PO-6201,DN-8501,P-120,包,12,01-remarks.png
+PO-6201,DN-8501,T-044,卷,24,01-remarks.png
+PO-6201,DN-8501,L-303,盒,6,01-remarks.png
+PO-6202,DN-8502,B-207,支,36,02-swapped.jpg
+PO-6202,DN-8502,F-312,个,15,02-swapped.jpg
+PO-6206,DN-8506,B-207,支,36,06-three-columns.png
+PO-6206,DN-8506,F-312,个,15,06-three-columns.png
+PO-6213,DN-8513,P-120,包,12,13-sideways.png
+PO-6213,DN-8513,T-044,卷,24,13-sideways.png
+PO-6213,DN-8513,L-303,盒,6,13-sideways.png

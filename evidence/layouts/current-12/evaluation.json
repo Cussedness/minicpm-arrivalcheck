@@ -1,0 +1,283 @@
+{
+  "documents": 12,
+  "correct_decisions": 12,
+  "correct_issue_sets": 12,
+  "correct_header_pairs": 12,
+  "correct_all_visible_lines": 12,
+  "false_passes": 0,
+  "baseline_correct_decisions": 11,
+  "baseline_false_passes": 1,
+  "draft_rows": 10,
+  "draft_matches_reference": true,
+  "model_calls": 104,
+  "seconds": 52.771,
+  "cases": [
+    {
+      "file": "01-remarks.png",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "sku": 1,
+        "unit": 3,
+        "qty": 4
+      },
+      "actual_column_map": {
+        "sku": 1,
+        "unit": 3,
+        "qty": 4
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "02-swapped.jpg",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "qty": 1,
+        "unit": 2,
+        "sku": 3
+      },
+      "actual_column_map": {
+        "sku": 3,
+        "unit": 2,
+        "qty": 1
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "03-ordered-and-delivered.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "short"
+      ],
+      "actual_issues": [
+        "short"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "sku": 2,
+        "qty": 4,
+        "unit": 5
+      },
+      "actual_column_map": {
+        "sku": 2,
+        "unit": 5,
+        "qty": 4
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "05-packages.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "over"
+      ],
+      "actual_issues": [
+        "over"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "sku": 1,
+        "qty": 2,
+        "unit": 3
+      },
+      "actual_column_map": {
+        "sku": 1,
+        "unit": 3,
+        "qty": 2
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "06-three-columns.png",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "unit": 1,
+        "sku": 2,
+        "qty": 3
+      },
+      "actual_column_map": {
+        "sku": 2,
+        "unit": 1,
+        "qty": 3
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "07-unclear-quantity.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "columns"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": null,
+      "actual_column_map": null,
+      "columns_ok": true
+    },
+    {
+      "file": "08-two-delivery-columns.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "columns"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": null,
+      "actual_column_map": null,
+      "columns_ok": true
+    },
+    {
+      "file": "09-only-ordered.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "columns"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": null,
+      "actual_column_map": null,
+      "columns_ok": true
+    },
+    {
+      "file": "10-covered.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unreadable"
+      ],
+      "actual_issues": [
+        "unreadable"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "sku": 1,
+        "qty": 2,
+        "unit": 4
+      },
+      "actual_column_map": {
+        "sku": 1,
+        "unit": 4,
+        "qty": 2
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "12-unit-mismatch.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unit"
+      ],
+      "actual_issues": [
+        "unit"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "qty": 2,
+        "unit": 3,
+        "sku": 4
+      },
+      "actual_column_map": {
+        "sku": 4,
+        "unit": 3,
+        "qty": 2
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "13-sideways.png",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_issues": [],
+      "actual_issues": [],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": {
+        "sku": 2,
+        "qty": 4,
+        "unit": 5
+      },
+      "actual_column_map": {
+        "sku": 2,
+        "unit": 5,
+        "qty": 4
+      },
+      "columns_ok": true
+    },
+    {
+      "file": "14-missing-caption.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "columns"
+      ],
+      "decision_ok": true,
+      "issues_ok": true,
+      "header_ok": true,
+      "lines_ok": true,
+      "expected_column_map": null,
+      "actual_column_map": null,
+      "columns_ok": true
+    }
+  ],
+  "correct_column_maps": 12,
+  "documents_with_identifiable_columns": 8,
+  "all_lines_correct_on_identifiable_documents": 8
+}

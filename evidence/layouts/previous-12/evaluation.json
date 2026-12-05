@@ -1,0 +1,184 @@
+{
+  "documents": 12,
+  "correct_decisions": 6,
+  "correct_issue_sets": 0,
+  "correct_header_pairs": 4,
+  "correct_all_visible_lines": 1,
+  "false_passes": 2,
+  "baseline_correct_decisions": 7,
+  "baseline_false_passes": 2,
+  "draft_rows": 5,
+  "draft_matches_reference": false,
+  "model_calls": 26,
+  "seconds": 19.218,
+  "cases": [
+    {
+      "file": "01-remarks.png",
+      "expected": "pass",
+      "actual": "review",
+      "expected_issues": [],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "02-swapped.jpg",
+      "expected": "pass",
+      "actual": "review",
+      "expected_issues": [],
+      "actual_issues": [
+        "unreadable"
+      ],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": true,
+      "lines_ok": false
+    },
+    {
+      "file": "03-ordered-and-delivered.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "short"
+      ],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "05-packages.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "over"
+      ],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "06-three-columns.png",
+      "expected": "pass",
+      "actual": "review",
+      "expected_issues": [],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "07-unclear-quantity.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": true
+    },
+    {
+      "file": "08-two-delivery-columns.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [
+        "over"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": true,
+      "lines_ok": false
+    },
+    {
+      "file": "09-only-ordered.png",
+      "expected": "review",
+      "actual": "pass",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": true,
+      "lines_ok": false
+    },
+    {
+      "file": "10-covered.jpg",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unreadable"
+      ],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "12-unit-mismatch.png",
+      "expected": "review",
+      "actual": "review",
+      "expected_issues": [
+        "unit"
+      ],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": true,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "13-sideways.png",
+      "expected": "pass",
+      "actual": "review",
+      "expected_issues": [],
+      "actual_issues": [
+        "layout"
+      ],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": false,
+      "lines_ok": false
+    },
+    {
+      "file": "14-missing-caption.png",
+      "expected": "review",
+      "actual": "pass",
+      "expected_issues": [
+        "columns"
+      ],
+      "actual_issues": [],
+      "decision_ok": false,
+      "issues_ok": false,
+      "header_ok": true,
+      "lines_ok": false
+    }
+  ]
+}

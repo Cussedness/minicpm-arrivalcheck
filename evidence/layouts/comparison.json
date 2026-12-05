@@ -1,0 +1,223 @@
+{
+  "compared": 12,
+  "full_documents": 14,
+  "previous_false_pass_files": [
+    "09-only-ordered.png",
+    "14-missing-caption.png"
+  ],
+  "outside_comparison": [
+    "04-batch-number.jpg",
+    "11-catalog-and-price.png"
+  ],
+  "same_orders_sha256": "d682c29b64c72735b987a5ef08cee8352cda6d6c28df027a32c8352ca74edc9e",
+  "cases": [
+    {
+      "file": "01-remarks.png",
+      "sha256": "57d399bdc00b042284fe49efbe14f0b4569f304b70e8da205efa9932213cf26e",
+      "expected": "pass",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "pass",
+        "issues": []
+      }
+    },
+    {
+      "file": "02-swapped.jpg",
+      "sha256": "65b43bc5a8b7f4aaab98baddff8480304cc1abd01033135c56b23333d24c438f",
+      "expected": "pass",
+      "before": {
+        "state": "review",
+        "issues": [
+          "unreadable",
+          "unreadable"
+        ]
+      },
+      "after": {
+        "state": "pass",
+        "issues": []
+      }
+    },
+    {
+      "file": "03-ordered-and-delivered.png",
+      "sha256": "fa823105a1be02f95018a7dea34609bf3f8489287e1135c521ee1466ea2a562e",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "short"
+        ]
+      }
+    },
+    {
+      "file": "05-packages.jpg",
+      "sha256": "e7c97b40fc1f7b8c24bf9e7f894def7e90e9d293db1158af1ebdaa98e6bf8396",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "over"
+        ]
+      }
+    },
+    {
+      "file": "06-three-columns.png",
+      "sha256": "682cef273519ef1cdaa9979eb76001610fdd5005bc1eef621f5254196023df2f",
+      "expected": "pass",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "pass",
+        "issues": []
+      }
+    },
+    {
+      "file": "07-unclear-quantity.png",
+      "sha256": "1f83177d122d35c94155a318b17a256b879507376d36859ec584602852aeb085",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "columns"
+        ]
+      }
+    },
+    {
+      "file": "08-two-delivery-columns.png",
+      "sha256": "8daeba463ee85c50678072d55fd3734088129e73a0ba6118dac39fb522947cbf",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "over",
+          "over"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "columns"
+        ]
+      }
+    },
+    {
+      "file": "09-only-ordered.png",
+      "sha256": "9a312ca07d44a741c2988508b068af3db61aaf9208e78d22e8a23c95f98b96c0",
+      "expected": "review",
+      "before": {
+        "state": "pass",
+        "issues": []
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "columns"
+        ]
+      }
+    },
+    {
+      "file": "10-covered.jpg",
+      "sha256": "b47c894cfe4712a45cc572d124d06c7584eff7e100df6bde1974b4e5f21776d6",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "unreadable"
+        ]
+      }
+    },
+    {
+      "file": "12-unit-mismatch.png",
+      "sha256": "06726db2ec2ffcb485c3cf836b3e566ce7da4f02a97ba335c974319c49f5730b",
+      "expected": "review",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "unit"
+        ]
+      }
+    },
+    {
+      "file": "13-sideways.png",
+      "sha256": "7553f7c702fe149d49c3932b14dabb6d43b84b8da7614e9eb649aae526faa6eb",
+      "expected": "pass",
+      "before": {
+        "state": "review",
+        "issues": [
+          "layout"
+        ]
+      },
+      "after": {
+        "state": "pass",
+        "issues": []
+      }
+    },
+    {
+      "file": "14-missing-caption.png",
+      "sha256": "d5c750cd1559d876bc5d4fd45b3ae2efba5eb413e086273c3eb6ab29c502942a",
+      "expected": "review",
+      "before": {
+        "state": "pass",
+        "issues": []
+      },
+      "after": {
+        "state": "review",
+        "issues": [
+          "columns"
+        ]
+      }
+    }
+  ],
+  "before": {
+    "correct": 6,
+    "false_passes": 2,
+    "valid_passes": 0,
+    "seconds": 19.218,
+    "model_calls": 26
+  },
+  "after": {
+    "correct": 12,
+    "false_passes": 0,
+    "valid_passes": 4,
+    "seconds": 52.771,
+    "model_calls": 104
+  }
+}
